@@ -3,3 +3,4 @@
 *.las binary
 *.laz binary
 *.zip binary
+*.xlsx binary
