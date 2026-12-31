@@ -4,7 +4,20 @@
 
 **検証段階（Experimental）**　現在は PLATEAU 整備地域の 4市区で、計 107,153 棟の推定高さを比較しています。公開物は検証コード、比較結果、再現手順です。全国版の建物データと立体生成機能は未整備です。
 
-[比較結果の CSV](results/summary.csv) ・ [データの出典と再現手順](docs/reproduce.md) ・ [ライセンス](LICENSE)
+[検証画像を見る](docs/validation.md) ・ [比較結果の CSV](results/summary.csv) ・ [データの出典と再現手順](docs/reproduce.md) ・ [ライセンス](LICENSE)
+
+## 検証画像
+
+各図の左は PLATEAU の LOD1 の高さ、右は推定高さです。緑は差が ±1 m 以内、青は低め、黄・赤は高めの推定を示します。画像を選ぶと拡大できます。
+
+| 航空レーザ点群（新宿区・千代田区） | 都市計画基礎調査（高松市・島田市） |
+| --- | --- |
+| [![点群による推定高さと PLATEAU を2街区で比較](docs/figures/03_lidar_3d.png)](docs/figures/03_lidar_3d.png) | [![基礎調査による推定高さと PLATEAU を2街区で比較](docs/figures/04_survey_3d.png)](docs/figures/04_survey_3d.png) |
+| [点群の精度グラフ](docs/figures/01_lidar.png) | [基礎調査の精度グラフ](docs/figures/02_survey.png) |
+
+3D 図は各地域から選んだ街区の例です。図中の棟数と平均絶対差は、その街区だけの集計です。全体の結果は次の表に示します。
+
+[6枚の検証画像と解説](docs/validation.md) ・ [全107,153棟の散布図](docs/figures/05_all_buildings.png) ・ [島田市の階数推定3方式](docs/figures/06_shimada_storeys.png)
 
 ## 4市区での検証
 
