@@ -1,0 +1,17 @@
+﻿市区町村コード,都道府県,市町名,一次調査表の分類,ポリゴンの確認根拠,階数,高さ,PLATEAU掲載名との一致,配布ページ
+22209,静岡県,島田市,建物資料,配布データ,地上（KAISU1）,検証では地上階数から推定,一致,https://opendata.pref.shizuoka.jp/dataset/11874.html
+37201,香川県,高松市,建物ポリゴン,GIS定義書2頁・配布データ,地上・地下,係数推定,一致,https://opendata.pref.kagawa.lg.jp/dataset/917.html
+37202,香川県,丸亀市,建物ポリゴン,GIS定義書3頁,項目なし,項目なし,該当なし,https://opendata.pref.kagawa.lg.jp/dataset/917.html
+37203,香川県,坂出市,建物ポリゴン,GIS定義書2頁,地上・地下,係数推定,該当なし,https://opendata.pref.kagawa.lg.jp/dataset/917.html
+37204,香川県,善通寺市,建物ポリゴン,GIS定義書2頁,地上・地下,係数推定,該当なし,https://opendata.pref.kagawa.lg.jp/dataset/917.html
+37205,香川県,観音寺市,建物ポリゴン,GIS定義書3頁,項目なし,項目なし,該当なし,https://opendata.pref.kagawa.lg.jp/dataset/917.html
+37206,香川県,さぬき市,建物ポリゴン,GIS定義書3頁,項目なし,項目なし,一致,https://opendata.pref.kagawa.lg.jp/dataset/917.html
+37207,香川県,東かがわ市,建物ポリゴン,GIS定義書2頁,地上・地下,係数推定,該当なし,https://opendata.pref.kagawa.lg.jp/dataset/917.html
+37208,香川県,三豊市,建物ポリゴン,GIS定義書3頁,項目なし,項目なし,該当なし,https://opendata.pref.kagawa.lg.jp/dataset/917.html
+37322,香川県,土庄町,建物ポリゴン,GIS定義書2頁,地上・地下,係数推定,該当なし,https://opendata.pref.kagawa.lg.jp/dataset/917.html
+37324,香川県,小豆島町,建物ポリゴン,GIS定義書2頁,地上・地下,係数推定,該当なし,https://opendata.pref.kagawa.lg.jp/dataset/917.html
+37341,香川県,三木町,建物ポリゴン,GIS定義書3頁,項目なし,項目なし,該当なし,https://opendata.pref.kagawa.lg.jp/dataset/917.html
+37386,香川県,宇多津町,建物ポリゴン,GIS定義書2頁,地上・地下,係数推定,該当なし,https://opendata.pref.kagawa.lg.jp/dataset/917.html
+37387,香川県,綾川町,建物ポリゴン,GIS定義書2頁,地上・地下,係数推定,該当なし,https://opendata.pref.kagawa.lg.jp/dataset/917.html
+37403,香川県,琴平町,建物ポリゴン,GIS定義書2頁,地上・地下,係数推定,該当なし,https://opendata.pref.kagawa.lg.jp/dataset/917.html
+37404,香川県,多度津町,建物ポリゴン,GIS定義書3頁,項目なし,項目なし,該当なし,https://opendata.pref.kagawa.lg.jp/dataset/917.html
