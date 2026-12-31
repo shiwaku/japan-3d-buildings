@@ -1,0 +1,47 @@
+# Original sources, generated data and caches
+/data/
+/work/
+/downloads/
+/raw/
+*.las
+*.laz
+*.copc
+*.npz
+*.tif
+*.tiff
+*.parquet
+*.gml
+*.zip
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.cpg
+*.prj
+*.geojson
+
+# Keep aggregate results only
+/results/*
+!/results/flateau_*.json
+!/results/summary.csv
+!/results/shimada_transfer_metrics.csv
+!/results/tiles_*.csv
+
+# Python & local tools
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.nb[ci]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,36 @@
+{
+  "code": "37201",
+  "pss_rows": 268154,
+  "ref_rows": 268154,
+  "common_ids": 268154,
+  "pss_only": 0,
+  "ref_only": 0,
+  "dz": {
+    "defined": 268154,
+    "diff_gt_1cm": 0,
+    "diff_gt_1m": 0,
+    "mae_m": 9.533428564294563e-08,
+    "max_abs_m": 1.8920898412488896e-06
+  },
+  "min_dz": {
+    "defined": 268154,
+    "diff_gt_1cm": 0,
+    "diff_gt_1m": 0,
+    "mae_m": 7.075105085796634e-07,
+    "max_abs_m": 3.0273437459982233e-05
+  },
+  "max_dz": {
+    "defined": 268154,
+    "diff_gt_1cm": 0,
+    "diff_gt_1m": 0,
+    "mae_m": 7.197662951716239e-07,
+    "max_abs_m": 3.027343757366907e-05
+  },
+  "measured_dz": {
+    "defined": 262249,
+    "diff_gt_1cm": 256156,
+    "diff_gt_1m": 86360,
+    "mae_m": 1.3459366384214577,
+    "max_abs_m": 110.57899389648438
+  }
+}

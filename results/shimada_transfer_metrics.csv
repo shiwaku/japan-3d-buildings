@@ -1,0 +1,4 @@
+﻿city_code,method,fallback_n,n,bias_m,mae_m,median_abs_m,p90_abs_m,rmse_m,within_3_pct
+22209,three_m_per_floor,0,8497,-0.895754,1.355547,1.121,2.4944,1.767964,92.868071
+22209,kagawa_rule,0,8497,1.107185,1.515599,1.26,3.234,1.887836,86.88949
+22209,takamatsu_median,1,8497,-0.151132,0.952162,0.654,2.106,1.387,97.199011
