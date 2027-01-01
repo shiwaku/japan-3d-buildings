@@ -30,6 +30,13 @@
 !/results/shimada_lidar_tiles.csv
 !/results/shimada_lidar_baselines.csv
 !/results/shimada_lidar_sizes.csv
+!/results/shimada_extra_coverage.csv
+!/results/shimada_extra_metrics.csv
+!/results/shimada_extra_tiles.csv
+!/results/shimada_review_sizes.csv
+!/results/shimada_review_groups.csv
+!/results/shimada_review_boundary.csv
+!/results/districts_37207_review.csv
 !/results/tiles_*.csv
 !/results/higashikagawa.json
 !/results/districts_37207.csv
