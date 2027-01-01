@@ -1,0 +1,21 @@
+﻿都道府県,対象範囲,区分,屋根・表層,地盤,利用条件,確認事項,資料URL,補足URL
+北海道,道の計測範囲,一部原点群,オリジナル,DEM,CC BY等,原データはWeb公開済みの範囲と未公開の範囲がある。建物が範囲内か確認。,https://www.harp.lg.jp/opendata/dataset/1845.html,https://www.harp.lg.jp/opendata/docs/2080.html
+山形県,県管理道路周辺,道路等,MMS、UAV,要確認,配布条件を確認,道路沿いの計測。屋根を一様に観測できる航空レーザとは分ける。,https://www.pref.yamagata.jp/180035/hozen/tengun/opendate.html,
+埼玉県,山間部、県管理河川,範囲限定,点群公開,要確認,配布条件を確認,3Dマップに掲載。原点群の取得可否と市街地の範囲は別途確認。,https://www.pref.saitama.lg.jp/a1001/news/page/news2025082901.html,
+東京都,区部、多摩、島しょ,表層あり,DSM等,グリッド等,データ別に確認,都の区部資料に建物を含むDSMの記載。多摩・島しょの対象は地域別確認。,https://www.metro.tokyo.lg.jp/information/press/2024/10/2024103126,https://www.my.metro.tokyo.lg.jp/w/000-20230901-3504140
+神奈川県,県央部など,点群候補,航空レーザ,要確認,CC BY,2019～22年度。森林再生課の指定出典表示あり。建物点の残存と範囲を確認。,https://catalog.opendata.pref.kanagawa.jp/dataset/8321c1a0549fd573591d37ced2249cf7,
+富山県,森林計画資料,利用手続,測量成果,要確認,利用条件を確認,県の利用条件を確認。原点群の自由再配布を前提にしない。,https://www.pref.toyama.jp/documents/6512/yoryor8_1.pdf#page=4,
+石川県,能登東部、発災前,商用不可,LAS,要確認,非商用限定,2022年度森林情報整備の当該配布版は商用利用不可。全国の商用可版から除外。,https://search.ckan.jp/datasets/www.geospatial.jp__ckan__dataset%3A2024-notoeast-pc,
+山梨県,県全域,点群候補,3次元点群,要確認,データ別に確認,県は全域公開を案内。図郭別の地表点と屋根点の収録を確認。,https://www.pref.yamanashi.jp/biz-brand/r7tengun.html,
+長野県,砂防課の対象範囲,格子のみ確認,未確認,50cm格子,CC BY 4.0,県が公開する50cmメッシュの値が屋根を含むか確認。原点群として数えない。,https://www.pref.nagano.lg.jp/sabo/siryou/opendata.html,
+岐阜県,県域統合型GIS,原点群あり,オリジナル,地盤点、格子,測量手続を確認,図郭ごとの測量計画機関を調べる。複製・使用の申請方法を県が案内。,https://www.pref.gifu.lg.jp/page/449150.html,
+静岡県,VIRTUAL SHIZUOKA,原点群あり,LPオリジナル,地盤点,CC BY 4.0,データの種類は地域別。LPのオリジナルとグラウンドが両方そろう図郭を選ぶ。,https://www.pref.shizuoka.jp/machizukuri/1049255/1052183.html,https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/029/078/kannseihuroku1.pdf#page=4
+三重県,森林計画区,加工成果,林相等,DEM関連,データ別に確認,森林派生データを確認。樹冠高は建物の高さには使えない。,https://www.pref.mie.lg.jp/SHINRIN/HP/m0116700312.htm,
+大阪府,山間部など,範囲限定,地形点群,要確認,測量手続を確認,府の公開対象は山間部の地形など。市街地の屋根点は未確認。,https://www.pref.osaka.lg.jp/o060020/kikaku_keikaku/opendata/tengun.html,
+兵庫県,全県,表層あり,DSM,DEM,配布元を確認,1mメッシュの表層と地盤を併用可能。屋根点群から直接求めた値と区別。,https://web.pref.hyogo.lg.jp/kk26/3dgeo.html,https://web.pref.hyogo.lg.jp/kk26/hyogo-geo.html
+和歌山県,県域の約65％,原点群あり,オリジナル,地盤点,県GIS規約を確認,県の案内が建物を含むデータと除去したデータを明記。格子は閲覧専用。,https://www.pref.wakayama.lg.jp/prefg/012100/d00213012.html,https://www.pref.wakayama.lg.jp/prefg/012100/d00213012_d/fil/3dviewer_etsuran.pdf#page=1
+鳥取県,民有林域,地形等,未確認,DEM等,資料別に確認,計測範囲と公開成果が異なる。市街地の屋根点があるか確認。,https://www.pref.tottori.lg.jp/322140.htm,
+島根県,道路防災点検範囲,道路等,航空レーザ成果,要確認,原則PDL 1.0,2017年計測。県の重要情報と測量利用手続を確認。,https://www1.pref.shimane.lg.jp/infra/road/keikaku/doro_bosai/laser.html,
+広島県,森林資源計測域,加工成果,森林資源情報,要確認,資料別に確認,森林資源データの公開案内。建物を含む点群か別途確認。,https://www.pref.hiroshima.lg.jp/soshiki/86/lidar-resource-data.html,
+長崎県,全県、一部欠測,点群候補,航空レーザLAS,要確認,CC BY 4.0,図郭単位で取得できる。建物点と地盤点の区分、欠測範囲を確認。,https://opennagasaki.nerc.or.jp/,https://opennagasaki.nerc.or.jp/terms.html?20240228=
+鹿児島県,砂防関係のLP,利用手続,LP等,要確認,申請フォーム,オープンデータ利用申請の案内。対象範囲、成果区分と再配布条件を確認。,https://www.pref.kagoshima.jp/ah08/infra/sabo/data.html,

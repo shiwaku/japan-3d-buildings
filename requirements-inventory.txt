@@ -1,0 +1,4 @@
+# Optional readers for docs/municipalities.csv. The source workbooks are unchanged.
+lxml==5.3.1
+openpyxl==3.1.5
+xlrd==2.0.2
