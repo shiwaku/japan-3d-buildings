@@ -1,0 +1,8 @@
+﻿cohort,reason,n,under30,under1m,ground_majority,min_height_m,median_height_m,max_height_m,checked,mae_m
+pilot,candidate,319,148,0,0,2.006777,3.583282,18.725,119,0.224136
+pilot,low,55,37,39,2,0.08,0.291012,1.982,0,
+pilot,wide,6,3,0,0,3.316,6.798945,34.86,1,0.13811
+pilot,withhold,1,1,0,0,,,,0,
+extra,candidate,354,181,0,0,2.0114,3.565909,12.99,127,0.117856
+extra,low,40,33,22,5,0.01,0.68596,1.994409,0,
+extra,wide,2,1,0,0,4.049613,4.504806,4.96,1,0.668

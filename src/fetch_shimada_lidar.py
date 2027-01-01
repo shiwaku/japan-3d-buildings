@@ -1,5 +1,6 @@
-"""Fetch only the four VIRTUAL SHIZUOKA LP original tiles used in the pilot."""
+"""Fetch the four pilot tiles or the three separate small-building check tiles."""
 
+import argparse
 import os
 import time
 from pathlib import Path
@@ -7,13 +8,14 @@ from urllib.request import urlopen
 from zipfile import ZipFile
 
 TILES = ("08OD3124", "08OD3196", "08OD3215", "08OD2173")
+EXTRA = ("08OD4106", "08OD2174", "08OD3154")
 ROOT = "https://virtual-shizuoka.s3.ap-northeast-1.amazonaws.com/2021/LP/Original/08/OD"
 FOLDER = Path("work/shimada_lp/original")
 MIB = 1024 * 1024
 
 
 def source_url(tile):
-    if tile not in TILES:
+    if tile not in TILES + EXTRA:
         raise ValueError(f"Unknown pilot tile {tile}")
     return f"{ROOT}/{tile[4:6]}/{tile}.zip"
 
@@ -55,6 +57,11 @@ def download(tile, limit):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--extra", action="store_true", help="Only the three additional sheets"
+    )
+    args = parser.parse_args()
     if os.name == "nt":
         import ctypes
 
@@ -63,7 +70,7 @@ def main():
         )
     FOLDER.mkdir(exist_ok=True, parents=True)
     remaining = 640 * MIB
-    for tile in TILES:
+    for tile in EXTRA if args.extra else TILES:
         remaining -= download(tile, min(remaining, 192 * MIB))
 
 
