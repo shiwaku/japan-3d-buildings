@@ -38,10 +38,17 @@ def kagawa_rule(n):
     )
 
 
-def kagawa(path, code="37201"):
+def kagawa(path, code="37201", *, details=False):
     cols = ["ID", "市町番号", "地上階数", "建物高さ1", "調査年", "建物用途"]
-    g = pyogrio.read_dataframe(path, columns=cols, fid_as_index=True, use_arrow=True)
-    g = g.loc[g["市町番号"] == int(code)].copy()
+    if details:
+        cols.extend(["調査区番号", "調査区名", "建物構造"])
+    g = pyogrio.read_dataframe(
+        path,
+        columns=cols,
+        fid_as_index=True,
+        use_arrow=True,
+        where=f'"市町番号" = {int(code)}',
+    )
     g["src_fid"] = g.index.astype("int64")
     g = g.reset_index(drop=True)
     g = g.rename(
@@ -52,6 +59,9 @@ def kagawa(path, code="37201"):
             "建物高さ1": "attr_h_m",
             "調査年": "survey_year",
             "建物用途": "usage_local",
+            "調査区番号": "district_code",
+            "調査区名": "district",
+            "建物構造": "structure_local",
         }
     )
     g["admin_code"] = g.admin_code.astype(str)

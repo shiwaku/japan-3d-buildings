@@ -49,5 +49,5 @@ PLATEAU の LOD1 の最高標高と最低標高の差を基準に、4市区の�
 ## 図の読み方と出典
 
 - 3D 図は各地域の一例です。枠内に重心がある比較対象の外形に高さを付け、底面は同じ水平面にそろえました。高さの誇張はありません。図中の棟数と平均絶対差は街区内に限った値です。
-- 点群と基礎調査では、対象地域、外形の出典、建物の構成が異なります。同じ棟に両手法を適用した直接比較は今後の検証課題です。
+- このページの点群と基礎調査では、対象地域、外形の出典、建物の構成が異なります。追加で実施した[島田市の4図郭での直接比較](shimada-lidar.md)では、同じ262棟の基礎調査外形に両手法を適用しました。
 - 国土交通省 [Project PLATEAU](https://www.mlit.go.jp/plateau/)、[東京都の23区点群データ](https://www.geospatial.jp/ckan/dataset/tokyopc-23ku-2024)、[香川県](https://opendata.pref.kagawa.lg.jp/dataset/917.html)・[島田市](https://opendata.pref.shizuoka.jp/dataset/11874.html) の都市計画基礎調査を加工し、本プロジェクトで作図しました。

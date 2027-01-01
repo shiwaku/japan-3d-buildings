@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>東かがわ市｜3D建物マップ</title>
+<style>
+/*MAPLIBRE_CSS*/
+</style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.6 system-ui,"Yu Gothic UI",sans-serif;color:#18313c;background:#f2f4f1}
+#map{position:absolute;inset:0}
+.panel{position:absolute;left:18px;top:18px;background:#fff;padding:17px 19px;border-radius:14px;box-shadow:0 4px 22px #10253329;width:292px;max-width:calc(100% - 75px)}
+h1{font-size:21px;margin:0;letter-spacing:.02em}
+small{color:#496271;font-size:12px}
+select,button{color:inherit;font:inherit;border:1px solid #c7d3d6;border-radius:7px;background:white;cursor:pointer;padding:5px 9px}
+button:hover{background:#eef6f7}
+.row{display:flex;gap:6px;margin:12px 0;align-items:center}
+select{flex:1;min-width:0}
+button.active{background:#164b60;color:white;border-color:#164b60}
+.key{display:flex;align-items:center;flex-wrap:wrap;gap:6px 13px;font-size:12px}
+.key span:before{content:"";display:inline-block;vertical-align:0;width:10px;height:10px;background:var(--c);margin-right:4px;border-radius:2px}
+label{display:inline-flex;align-items:center;cursor:pointer}
+input{accent-color:#164b60;margin:0 4px 0 0}
+#note{margin-top:9px;font-size:12px;color:#4a6270}
+.maplibregl-popup-content{font:14px/1.6 system-ui,sans-serif;border-radius:10px;padding:14px 20px;min-width:192px}
+.maplibregl-popup-close-button{border:none;font-size:22px}
+.maplibregl-popup strong{font-size:21px;color:#0a5c69}
+.maplibregl-popup small{display:block}
+.maplibregl-ctrl-top-right{top:8px;right:8px}
+@media(max-width:620px){.panel{left:10px;top:10px;padding:11px 13px;width:276px}h1{font-size:17px}.row{margin:7px 0}.key{gap:4px 9px}.row button,.row select{min-height:36px}#note{margin-top:5px}}
+</style>
+<div id="map" aria-label="東かがわ市の建物地図"></div>
+<section class="panel">
+  <h1>東かがわ市 3D建物マップ</h1>
+  <small id="counts">香川県 都市計画基礎調査 2023年</small>
+  <div class="row">
+    <select id="place" aria-label="表示地区"><option value="start">三本松・湊</option><option value="all">市内全体</option></select>
+    <button id="flat" aria-pressed="false">2D</button><button id="tilt" class="active" aria-pressed="true">3D</button>
+  </div>
+  <div class="key">
+    <span style="--c:#48a6a0">5 m</span><span style="--c:#3166a6">8 m</span><span style="--c:#e47439">10 m以上</span>
+    <label><input id="missing" type="checkbox" checked><span style="--c:#acb2b7">高さ不明</span></label>
+    <label><input id="base" type="checkbox" checked>地理院地図</label>
+  </div>
+  <div id="note" role="status">建物を読み込み中…</div>
+</section>
+<noscript>地図を表示するにはJavaScriptが必要です。</noscript>
+<script>
+/*MAPLIBRE_JS*/
+</script>
+<script>
+const data=/*BUILDINGS*/;
+const ui=id=>document.getElementById(id);
+const groups=new Map();
+for(const f of data.features){
+  const name=f.properties.district;
+  if(!groups.has(name)) groups.set(name,[]);
+  groups.get(name).push(f);
+}
+for(const name of [...groups.keys()].sort((a,b)=>a.localeCompare(b,'ja'))){
+  ui('place').add(new Option(name,name));
+}
+const height=['get','height'];
+const highlighted=['boolean',['feature-state','selected'],false];
+const color=['case',highlighted,'#ffbf22',['step',height,'#48a6a0',8,'#3166a6',10,'#e47439']];
+const start={center:[134.34145,34.2497],zoom:16.65,pitch:58,bearing:-21};
+if(!window.WebGL2RenderingContext){
+  ui('note').textContent='この地図の表示にはWebGL 2対応のブラウザが必要です。';
+  throw Error('WebGL 2 unavailable');
+}
+const map=new maplibregl.Map({container:'map',...start,maxPitch:75, maxZoom:21, minZoom:10,
+  style:{version:8,sources:{
+    pale:{type:'raster',tiles:['https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png'],tileSize:256,minzoom:2,maxzoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">地理院タイル</a>'},
+    buildings:{type:'geojson',data,maxzoom:20,tolerance:0.05,attribution:'<a href="https://opendata.pref.kagawa.lg.jp/dataset/917.html" target="_blank">香川県 都市計画基礎調査（加工）</a> · <a href="https://mapterhorn.com/attribution/" target="_blank">© Mapterhorn</a>'}
+  },layers:[
+    {id:'paper',type:'background',paint:{'background-color':'#f2f4f1'}},
+    {id:'basemap',type:'raster',source:'pale',paint:{'raster-opacity':0.79}},
+    {id:'unknown',type:'fill',source:'buildings',filter:['==',height,0],paint:{'fill-color':['case',highlighted,'#ffbf22','#acb2b7'],'fill-opacity':0.85}},
+    {id:'footprints',type:'fill',source:'buildings',filter:['>',height,0],layout:{visibility:'none'},paint:{'fill-color':color}},
+    {id:'models',type:'fill-extrusion',source:'buildings',filter:['>',height,0],paint:{
+      'fill-extrusion-color':color,
+      'fill-extrusion-height':height,'fill-extrusion-opacity':0.98}}
+  ]}});
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true}));
+map.addControl(new maplibregl.ScaleControl({unit:'metric'}),'bottom-left');
+function showCount(features){
+  const n=features.filter(f=>f.properties.height).length;
+  const region=features===data.features?'市内':'地区';
+  ui('counts').textContent=region+'　立体 '+n.toLocaleString()+' 件 ／ 外形 '+features.length.toLocaleString()+' 件';
+}
+showCount(data.features);
+const popup=new maplibregl.Popup({offset:10,maxWidth:'275px'});
+let selected=null;
+popup.on('close',()=>{
+  if(selected!==null) map.removeFeatureState({source:'buildings',id:selected},'selected');
+  selected=null;
+});
+map.on('load',()=>{ui('note').textContent='建物を選択すると推定高さと標高を表示';});
+map.on('click',e=>{
+  const f=map.queryRenderedFeatures(e.point,{layers:['models','footprints','unknown']})[0];
+  popup.remove();
+  if(!f)return;
+  const p=f.properties;
+  const info=document.createElement('div');
+  const add=(tag,s)=>{const el=document.createElement(tag);el.textContent=s;info.append(el)};
+  add('b',p.district+'　'+p.use);
+  add('small','2023年調査　ID '+f.id);
+  add('strong',p.height?'推定 '+p.height+' m・'+p.floors+'階':'高さ不明');
+  add('div','底面標高 '+p.base.toFixed(2)+' m');
+  if(p.height) add('div','屋根標高 '+(p.base+p.height).toFixed(2)+' m');
+  add('div','外形面積 '+p.area.toLocaleString('ja-JP',{maximumFractionDigits:p.area<1?5:1})+' ㎡');
+  add('div','外周の標高差 '+p.range.toFixed(2)+' m');
+  add('small',p.height?'階数に基づく県の推定値':'高さがなく外形のみ表示');
+  if(p.review)add('small',p.review==='terrain'?'要確認　地盤の高低差が建物高さ以上':'要確認　面積1㎡未満');
+  selected=f.id;map.setFeatureState({source:'buildings',id:f.id},{selected:true});
+  popup.setLngLat(e.lngLat).setDOMContent(info).addTo(map);
+});
+ui('flat').onclick=()=>map.easeTo({pitch:0,bearing:0});
+ui('tilt').onclick=()=>map.easeTo({pitch:58,bearing:-21});
+let flat=false;
+map.on('pitch',()=>{
+  const next=map.getPitch()<1;
+  if(flat===next)return;
+  flat=next;
+  map.setLayoutProperty('footprints','visibility',flat?'visible':'none');
+  map.setLayoutProperty('models','visibility',flat?'none':'visible');
+  for(const id of ['flat','tilt']){
+    const active=(id==='flat')===flat;
+    ui(id).classList.toggle('active',active);
+    ui(id).setAttribute('aria-pressed',String(active));
+  }
+});
+ui('missing').onchange=e=>map.setLayoutProperty('unknown','visibility',e.target.checked?'visible':'none');
+ui('base').onchange=e=>map.setLayoutProperty('basemap','visibility',e.target.checked?'visible':'none');
+ui('place').onchange=e=>{
+  popup.remove();
+  const key=e.target.value;
+  const features=groups.get(key)||data.features;
+  showCount(features);
+  if(key==='start')return map.easeTo(start);
+  const box=new maplibregl.LngLatBounds();
+  for(const f of features) for(const coord of f.geometry.coordinates[0])box.extend(coord);
+  const top=Math.min(document.querySelector('.panel').offsetHeight+26,innerHeight*0.45);
+  map.fitBounds(box,{padding:{top,bottom:42,left:30,right:30},maxZoom:17,duration:650,pitch:0,bearing:0});
+};
+</script>
+<!--
+<!--LICENSE-->
+-->
+</html>

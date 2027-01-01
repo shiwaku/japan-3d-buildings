@@ -9,6 +9,10 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests
 ```
 
+上のテストには、配布する集計表だけで市と調査区、図郭と面積区分、各推定方法の比較母数を照合する検査も含みます。Node.js を利用できる場合は `node --test tests/shimada_3d.test.js` で3D表示の計算も検査できます。
+
+東かがわ市だけを試作する場合は[香川県の調査と標高タイルからの作成手順](higashikagawa.md)を使ってください。下記の4市区のファイルは不要です。
+
 ## 中間ファイルがある場合
 
 `full_37201.parquet`、`grid_22209.parquet`、`las_13104.parquet`、`las_13101.parquet` があるフォルダを `--work` で指定します。元の集計表を保持するため、次の例では `work/check` に出力します。
@@ -54,5 +58,7 @@ python src/cloud.py work/ref_13104.parquet data/las/13104 work/las_13104.parquet
 python src/cloud.py work/ref_13101.parquet data/las/13101 work/las_13101.parquet 13101
 python src/summary.py --work work --out work/check
 ```
+
+島田市で階数と航空レーザ点群を同じ外形で比較するには、この手順で作成した `grid_22209.parquet` を使います。[追加の4図郭の取得、検算、軽量Webマップ生成](shimada-lidar.md)を参照してください。
 
 処理対象は上記の配布版と図郭に合わせています。別地域や別の版では、属性名、欠損値、図郭名、座標系と高さの取得方法を確認してください。出典データの再配布にあたっては、各提供者の利用条件を確認してください。
