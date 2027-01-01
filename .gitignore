@@ -25,7 +25,14 @@
 !/results/flateau_*.json
 !/results/summary.csv
 !/results/shimada_transfer_metrics.csv
+!/results/shimada_lidar_coverage.csv
+!/results/shimada_lidar_metrics.csv
+!/results/shimada_lidar_tiles.csv
+!/results/shimada_lidar_baselines.csv
+!/results/shimada_lidar_sizes.csv
 !/results/tiles_*.csv
+!/results/higashikagawa.json
+!/results/districts_37207.csv
 
 # Python & local tools
 .venv/

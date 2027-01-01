@@ -1,0 +1,29 @@
+{
+  "admin_code": "37207",
+  "city": "東かがわ市",
+  "survey_year": 2023,
+  "footprints": 28039,
+  "height_missing": 5506,
+  "ground_available": 28039,
+  "mapterhorn_z16_tiles": 387,
+  "solids": 22533,
+  "solid_pct": 80.36,
+  "solids_with_holes": 33,
+  "solids_with_ring_adjustment": 21,
+  "solid_review": 7,
+  "solid_small_area": 2,
+  "solid_relief_ge_height": 5,
+  "solid_height_counts_m": {
+    "5": 12707,
+    "8": 9546,
+    "10": 202,
+    "13": 58,
+    "16": 14,
+    "19": 2,
+    "22": 2,
+    "26": 1,
+    "32": 1
+  },
+  "solid_base_min_m": -0.016,
+  "solid_base_max_m": 582.951
+}

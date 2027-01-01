@@ -2,7 +2,21 @@
 
 日本全国の建物外形に高さと底面標高を付け、必要に応じて LOD1 相当の立体を生成できるオープンデータを目指します。基本の配布形式は GeoParquet を想定しています。
 
-**検証段階（Experimental）**　現在は PLATEAU 整備地域の 4市区で、計 107,153 棟の推定高さを比較しています。公開物は検証コード、比較結果、再現手順、公開データの調査結果です。全国版の建物データと立体生成機能は未整備です。
+**検証段階（Experimental）**　PLATEAU 整備地域の4市区で計107,153棟の推定高さを比較し、別途、香川県東かがわ市で22,533件の立体を試作しました。全国版の建物データは未整備です。
+
+## 島田市の公開点群と階数推定を同じ建物で比較
+
+静岡県島田市の4図郭で、基礎調査の外形を共通に使って高さを求めました。両方式を照合できた **262棟** のPLATEAUとの平均絶対差は、香川県の階数係数で **1.46 m**、VIRTUAL SHIZUOKAの航空レーザ点群で **0.20 m** でした。PLATEAUも点群の中央値を用いており、元の測量が重複している可能性があります。
+
+階数不明381棟のうち、要確認の61棟と推定保留の1棟を除く **319棟** が補完候補です。階数不明で照合できた120棟は大きな建物に偏っています。4図郭の結果は下記の4市区集計と分けています。
+
+[検証結果・軽量Webマップの作成手順](docs/shimada-lidar.md) ・ [4方式の比較](results/shimada_lidar_baselines.csv) ・ [補完状況](results/shimada_lidar_coverage.csv)
+
+## 東かがわ市の3D建物マップ
+
+県の2023年調査に収録された建物外形28,039件のうち、推定高さのある **22,533件（80.36%）** を立体化しました。高さ不明の5,506件は外形のみ表示します。建物を選ぶと階数・推定高さ・底面標高・屋根標高を確認できます。東かがわ市の値は収録状況を示し、下記4市区の高さ精度の比較には含みません。
+
+[WebマップとGeoParquet・CityJSONの作成手順](docs/higashikagawa.md) ・ [市内の集計](results/higashikagawa.json) ・ [35調査区の内訳](results/districts_37207.csv)
 
 [検証画像を見る](docs/validation.md) ・ [全国の調査対象と保有状況](docs/public-data-survey.md) ・ [比較結果の CSV](results/summary.csv) ・ [データの出典と再現手順](docs/reproduce.md) ・ [ライセンス](LICENSE)
 
@@ -59,12 +73,14 @@ FLATEAU V2 の `cal_height_m`、`cal_zmin_m`、`cal_zmax_m` と CityGML の立�
 
 ## 次の検証
 
-まず同じ建物群について、基礎調査の外形を共通に使い、階数と点群から独立に高さを推定します。両方の高さが得られた棟で差を比較し、推定できない棟の割合も調べます。その後、PLATEAU 未整備地域へ展開する方針です。
+島田市では30㎡未満の階数不明189棟中、PLATEAUと照合できたのは16棟でした。小規模な建物や高さの異なる屋根を持つ建物の検証が課題です。東かがわ市では屋根を含む点群の一般公開を確認できておらず、今回の推定で高さを変更した建物はありません。
 
 ## 出典とライセンス
 
 本プロジェクトのコードと付属ドキュメントには [MIT License](LICENSE) を適用します。
 
 比較には、国土交通省 [Project PLATEAU](https://www.mlit.go.jp/plateau/)、Pacific Spatial Solutions [FLATEAU V2](https://source.coop/pacificspatial/flateau-2-0)、[香川県](https://opendata.pref.kagawa.lg.jp/dataset/917.html)・[島田市](https://opendata.pref.shizuoka.jp/dataset/11874.html) の都市計画基礎調査、[VIRTUAL SHIZUOKA](https://registry.opendata.aws/virtual_shizuoka/)、[東京都の点群データ](https://www.geospatial.jp/ckan/dataset/tokyopc-23ku-2024) を利用しました。
+
+東かがわ市の地盤標高は [© Mapterhorn](https://mapterhorn.com/attribution/) のTerrainタイルを加工しました。[Webマップの出典と利用条件](docs/higashikagawa.md)に詳細を記載しています。
 
 [集計結果](results) は各データを本プロジェクトで加工・集計したものです。原データや棟別の中間ファイルは同梱していません。各データには提供元の利用条件が適用されます。[対象年度と使用ファイル](docs/reproduce.md) をあわせてご確認ください。
