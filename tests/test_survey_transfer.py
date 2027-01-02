@@ -110,7 +110,7 @@ class SurveyFiles(unittest.TestCase):
                 bool(r["PLATEAU配布ページ"] and r["基礎調査資料URL"])
                 for r in towns.values()
             ),
-            65,
+            123,
         )
         zones = read("docs/survey-table-checks.csv")
         self.assertEqual(len(zones), 20)
