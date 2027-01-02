@@ -30,7 +30,7 @@ def metrics(delta):
     }
 
 
-def compare_floors(train, test):
+def compare_floors(train, test, *, city_code="22209"):
     groups = train.groupby("storeys").ref_h_m.agg(["size", "median"])
     lookup = groups.loc[groups["size"] >= 100, "median"]
     prediction = test.storeys.map(lookup).astype(float)
@@ -42,7 +42,7 @@ def compare_floors(train, test):
     }
     return [
         {
-            "city_code": "22209",
+            "city_code": city_code,
             "method": key,
             "fallback_n": int(prediction.isna().sum())
             if key == "takamatsu_median"

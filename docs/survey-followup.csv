@@ -1,0 +1,59 @@
+﻿市区町村コード,都道府県,市区町村,基礎調査資料,調査時期等,階数,高さ,配布形式,基礎調査の利用条件,基礎調査資料URL,補足URL,確認根拠
+11100,埼玉県,さいたま市,高さの記載,2021年3月末,記載あり,方法要確認,SHP、CSV,CC BY 2.1 JP,https://www.city.saitama.lg.jp/001/010/014/002/p097965.html,https://aigid.jp/2026/12/3563/,市の案内に階数・高さ。取得時は配布先から休止案内のHTMLが返り、棟別属性は未確認。
+14201,神奈川県,横須賀市,集計・図表,2020,小ゾーン別集計,棟別未確認,ZIP内SHP・CSV,CC BY 4.0,https://data.bodik.jp/dataset/142018_00_22_toshikeikaku_11kisochousa,,図11のCSV508行、異なるゾーンコード506件。
+14212,神奈川県,厚木市,集計・図表,2020,小ゾーン別集計,棟別未確認,ZIP内SHP・CSV,CC BY 4.0,https://data.bodik.jp/dataset/142123_p_46573,https://www.city.atsugi.kanagawa.jp/soshiki/toshikeikakuka/1/46573.html,図11のCSV451行、異なるゾーンコード445件。
+14383,神奈川県,真鶴町,集計・図表,2020,小ゾーン別集計,棟別未確認,CSV,CC BY 4.0,https://data.bodik.jp/dataset/143839_toshikeikakukisotyousa,,図11のCSV37行、異なるゾーンコード37件。
+20214,長野県,茅野市,建物ポリゴン,2021,地上階数・地下階数,地上階数×3mの表示高,KMZ内KML,CC BY 4.0,https://data.bodik.jp/dataset/202142_r3tohsikeikakukmz,https://odcs.bodik.jp/202142/2022/10/26/open/,4-1 建物用途。全頂点の高さが地上階数×3m。0階を欠損扱い。
+22100,静岡県,静岡市,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9920.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22130,静岡県,浜松市,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9925.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22203,静岡県,沼津市,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9938.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22205,静岡県,熱海市,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9918.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22206,静岡県,三島市,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9937.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22207,静岡県,富士宮市,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9942.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22208,静岡県,伊東市,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9931.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22209,静岡県,島田市,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9943.html,https://opendata.pref.shizuoka.jp/dataset/11874.html,県の注1で建物利用調査は対象市町に案内。市の別配布を優先。
+22210,静岡県,富士市,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9919.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22211,静岡県,磐田市,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9924.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22212,静岡県,焼津市,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9922.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22213,静岡県,掛川市,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9946.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22214,静岡県,藤枝市,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9921.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22215,静岡県,御殿場市,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9935.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22216,静岡県,袋井市,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9948.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22219,静岡県,下田市,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9929.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22220,静岡県,裾野市,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9941.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22221,静岡県,湖西市,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9926.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22222,静岡県,伊豆市,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9932.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22223,静岡県,御前崎市,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9945.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22224,静岡県,菊川市,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9947.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22225,静岡県,伊豆の国市,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9933.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22226,静岡県,牧之原市,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9923.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22301,静岡県,東伊豆町,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9917.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22302,静岡県,河津町,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9930.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22304,静岡県,南伊豆町,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9916.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22325,静岡県,函南町,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9934.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22341,静岡県,清水町,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9940.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22342,静岡県,長泉町,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9939.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22344,静岡県,小山町,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9936.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22424,静岡県,吉田町,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9944.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+22461,静岡県,森町,市町調査の案内,年度要確認,市町に確認,市町に確認,県の資料案内,県の掲載資料はCC BY。市町分は別途確認,https://opendata.pref.shizuoka.jp/dataset/9949.html,,県の注1で建物利用調査は対象市町に案内。市町の個別配布は未確認。
+23208,愛知県,津島市,建物資料,2022作成,要確認,要確認,SHP、Excel,市の利用規約,https://www.city.tsushima.lg.jp/kurashi/sumaikenchiku/toshikeikaku/tokeiopendeta.html,,市がSHPを案内。取得時はHTTP 403。棟別属性は未確認。
+27203,大阪府,豊中市,配布案内,年度要確認,要確認,要確認,外部サイト,目録はCC BY 4.0。リンク先は別途確認,https://data.bodik.jp/dataset/272035_toshikeikakukiso,https://www.digitalsmartcity.jp/service2/,BODIKにある自治体別案内。棟別配布の有無は未確認。
+27210,大阪府,枚方市,配布案内,R7（リンク表記）,要確認,要確認,外部サイト,目録はCC BY 4.0。リンク先は別途確認,https://data.bodik.jp/dataset/270008_toshikeikaku_osaka-r7-hirakata,https://www.geospatial.jp/ckan/dataset/osaka-r7-hirakata,BODIKにある自治体別案内。棟別配布の有無は未確認。
+27227,大阪府,東大阪市,配布案内,R7（リンク表記）,要確認,要確認,外部サイト,目録はCC BY 4.0。リンク先は別途確認,https://data.bodik.jp/dataset/270008_toshikeikaku_osaka-r7-higashiosaka,https://www.geospatial.jp/ckan/dataset/osaka-r7-higashiosaka,BODIKにある自治体別案内。棟別配布の有無は未確認。
+40220,福岡県,宗像市,建物ポリゴン,2017、2022,KAISUU（2022年度版はKAISUU_Uも収録）,TAKASA_CDは区分コード（2022年度版）,ZIP内SHP,再配布条件要確認,https://www.city.munakata.lg.jp/kiji0037569/index.html,,2年度の建物状況を読込。階数と区分コードを区別。
+44201,大分県,大分市,集計・図表,2022（一次調査）,小地域別集計,棟別未確認,ZIP内SHP・別CSV,CC BY 4.0,https://data.bodik.jp/dataset/440001_city_plan_442011,,階数の小地域別集計。DBF688件、CSV688行。
+44202,大分県,別府市,集計・図表,年度要確認,小地域別集計,棟別未確認,ZIP内SHP・別CSV,CC BY 4.0,https://data.bodik.jp/dataset/440001_city_plan_442020,,階数の小地域別集計。DBF182件、CSV180行。
+44203,大分県,中津市,集計・図表,年度要確認,小地域別集計,棟別未確認,ZIP内SHP・別CSV,CC BY 4.0,https://data.bodik.jp/dataset/440001_city_plan_442038,,階数の小地域別集計。DBF76件、CSV75行。
+44204,大分県,日田市,集計・図表,年度要確認,小地域別集計,棟別未確認,ZIP内SHP・別CSV,CC BY 4.0,https://data.bodik.jp/dataset/440001_city_plan_442046,,階数の小地域別集計。DBF116件、CSV58行。
+44205,大分県,佐伯市,境界・土地利用,年度要確認,対象ZIPに階数図層なし,未確認,ZIP内SHP,CC BY 4.0,https://data.bodik.jp/dataset/440001_city_plan_442054,,国勢調査小地域図2層。階数の配布は未確認。
+44206,大分県,臼杵市,集計・図表,年度要確認,小地域別集計,棟別未確認,ZIP内SHP・別CSV,CC BY 4.0,https://data.bodik.jp/dataset/440001_city_plan_442062,,階数の小地域別集計。DBF66件、CSV66行。
+44207,大分県,津久見市,集計・図表,2022（一次調査）,小地域別集計,棟別未確認,ZIP内SHP・別CSV,CC BY 4.0,https://data.bodik.jp/dataset/440001_city_plan_442071,,階数の小地域別集計。DBF73件、CSV73行。
+44208,大分県,竹田市,集計・図表,2022（一次調査）,小地域別集計,棟別未確認,ZIP内SHP・別CSV,CC BY 4.0,https://data.bodik.jp/dataset/440001_city_plan_442089,,階数の小地域別集計。DBF68件、CSV68行。
+44209,大分県,豊後高田市,集計・図表,年度要確認,小地域別集計,棟別未確認,ZIP内SHP・別CSV,CC BY 4.0,https://data.bodik.jp/dataset/440001_city_plan_442097,,階数の小地域別集計。DBF59件、CSV58行。
+44210,大分県,杵築市,集計・図表,年度要確認,小地域別集計,棟別未確認,ZIP内SHP・別CSV,CC BY 4.0,https://data.bodik.jp/dataset/440001_city_plan_442101,,階数の小地域別集計。DBF137件、CSV22行。
+44211,大分県,宇佐市,集計・図表,年度要確認,小地域別集計,棟別未確認,ZIP内SHP・別CSV,CC BY 4.0,https://data.bodik.jp/dataset/440001_city_plan_442119,,階数の小地域別集計。DBF99件、CSV99行。
+44212,大分県,豊後大野市,集計・図表,2022（一次調査）,小地域別集計,棟別未確認,ZIP内SHP・別CSV,CC BY 4.0,https://data.bodik.jp/dataset/440001_city_plan_442127,,階数の小地域別集計。DBF132件、CSV132行。
+44213,大分県,由布市,集計・図表,年度要確認,小地域別集計,棟別未確認,ZIP内SHP・別CSV,CC BY 4.0,https://data.bodik.jp/dataset/440001_city_plan_442135a,https://data.bodik.jp/dataset/440001_city_plan_442135b,挾間町と湯布院町の2資料。小地域別。市全域とみなさない。
+44214,大分県,国東市,集計・図表,年度要確認,小地域別集計,棟別未確認,ZIP内SHP・別CSV,CC BY 4.0,https://data.bodik.jp/dataset/440001_city_plan_442143,,階数の小地域別集計。DBF75件、CSV75行。
+44341,大分県,日出町,集計・図表,年度要確認,小地域別集計,棟別未確認,ZIP内SHP・別CSV,CC BY 4.0,https://data.bodik.jp/dataset/440001_city_plan_443417,,階数の小地域別集計。DBF9件、CSV9行。
+44462,大分県,玖珠町,集計・図表,年度要確認,小地域別集計,棟別未確認,ZIP内SHP・別CSV,CC BY 4.0,https://data.bodik.jp/dataset/440001_city_plan_444626,,階数の小地域別集計。DBF15件、CSV9行。

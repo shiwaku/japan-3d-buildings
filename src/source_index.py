@@ -1,4 +1,4 @@
-"""Read the public coverage indices. Never download point or elevation data."""
+"""Read versioned public inputs. No raw point clouds or elevation tiles."""
 
 import csv
 import json
@@ -11,16 +11,17 @@ import shapely as sh
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "docs/source-index.csv"
+SURVEY_INDEX = ROOT / "docs/survey-inputs.csv"
 DEM1 = "fgd_dem1a_area_dtil"
 DEM5 = "fgd_dem5a_area_dtil"
 POINTS = "3d_pcd_area_dtil"
 LAYERS = (DEM1, DEM5, POINTS)
 
 
-def inputs(cache, groups, fetch=False):
+def inputs(cache, groups, fetch=False, *, index=INDEX):
     """Require a complete snapshot, including pinned tile names and digests."""
     selected = {}
-    with INDEX.open(encoding="utf-8-sig", newline="") as f:
+    with index.open(encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
             if not groups.intersection(row["scope"].split("+")):
                 continue
@@ -34,7 +35,16 @@ def inputs(cache, groups, fetch=False):
                     (
                         "https://maps.gsi.go.jp/xyz/",
                         "https://www.stat.go.jp/data/mesh/csv/",
+                        "https://www.gsi.go.jp/common/",
+                        "https://www.gsi.go.jp/shidou/data/record/",
                         "https://api.plateauview.mlit.go.jp/datacatalog/",
+                        "https://service.gsi.go.jp/onestop/contents/screen/onestop/data/",
+                        "https://service.gsi.go.jp/geolib/contents/screen/geolib/metadata/",
+                        "https://www.city.munakata.lg.jp/kiji0037569/",
+                        "https://data.source.coop/pacificspatial/flateau-2-0/flateau-v2-by-city/munakata-shi-40220/",
+                        "https://data.source.coop/pacificspatial/flateau-2-0/flateau-v2-by-city/chino-shi-20214/",
+                        "https://data.bodik.jp/dataset/",
+                        "https://data.bodik.jp/ja/dataset/",
                     )
                 ):
                     raise ValueError(f"Unexpected source: {url}")

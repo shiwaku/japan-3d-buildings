@@ -1,0 +1,5 @@
+﻿city_code,survey_year,reference_fy,input_group,total,invalid,duplicate,under_1m2,no_overlap,weak_or_ambiguous,uniform_3m,eligible,point_based_at_3m,point_based_at_2m,eligible_iou_ge_095,median_reference_m,reference_shape_survey,reference_shape_basic_or_public,with_reference_storeys,same_storeys,reference_in_both_years,height_code_distinct,kaisuu_u_positive,basement_positive
+40220,2017,2020,known_storeys,63641,1,0,68,3120,7742,13930,38780,1639,0,37146,6.22,0,38780,38759,38759,37830,,,
+40220,2022,2020,known_storeys,61000,0,0,49,2349,8128,12509,37965,1465,0,36232,6.255,0,37965,37850,37836,37830,9,46,
+20214,2021,2023,known_storeys,41554,0,0,1,562,720,0,40271,5,302,19352,6.325,36829,3442,40238,40233,,,,228
+20214,2021,2023,zero_storeys,32296,0,0,17,4222,5431,0,22626,8,2376,1294,2.992,21575,1051,4,0,,,,10

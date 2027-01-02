@@ -15,9 +15,11 @@ TOKYO = ("東京都", "東京都23区")
 PILOTS = {
     "13101": ("23区LASの一部", "LAS地盤分類", "reproduce.md"),
     "13104": ("23区LASの一部", "LAS地盤分類", "reproduce.md"),
+    "20214": ("原点群未調査", "未調査", "survey-transfer.md"),
     "22209": ("航空レーザ7図郭", "0.5m格子", "shimada-review.md"),
     "37201": ("未調査", "PLATEAU地形TIN", "reproduce.md"),
     "37207": ("公開未確認", "Mapterhorn z16", "higashikagawa-review.md"),
+    "40220": ("原点群未調査", "未調査", "survey-transfer.md"),
 }
 
 
@@ -148,6 +150,38 @@ def table(path, header, records):
             writer.writerow(record)
 
 
+def apply_followup(areas, local, path):
+    """Reconcile checked source pages with the existing workbook, by code and name."""
+    seen = set()
+    with path.open(encoding="utf-8-sig", newline="") as source:
+        for row in csv.DictReader(source):
+            key = row["都道府県"], row["市区町村"]
+            code = row["市区町村コード"]
+            if key not in areas or areas[key][0] != code or code in seen:
+                raise ValueError(f"Check the follow-up for {code}")
+            seen.add(code)
+            if row["補足URL"]:
+                address(row["補足URL"])
+            url = address(row["基礎調査資料URL"])
+            # Shizuoka's referral page complements the city's existing building file.
+            if code == "22209":
+                if row["補足URL"] != local[key][-1]:
+                    raise ValueError("Review the independent Shimada source")
+                continue
+            local[key] = [
+                row[name]
+                for name in (
+                    "基礎調査資料",
+                    "調査時期等",
+                    "階数",
+                    "高さ",
+                    "配布形式",
+                    "基礎調査の利用条件",
+                )
+            ] + [url]
+    return len(seen)
+
+
 def generate(folder, out):
     areas = official_rows(folder)
     entries = portal(folder / "plateau.html")
@@ -156,7 +190,10 @@ def generate(folder, out):
         encoding="utf-8-sig", newline=""
     ) as f:
         polygons = {r["市区町村コード"]: r for r in csv.DictReader(f)}
-    if len(polygons) != 16 or len(local) != 170 or len(cloud) != 20:
+    if len(local) != 170 or len(cloud) != 20:
+        raise ValueError("Review the original workbook")
+    reviewed = apply_followup(areas, local, ROOT / "docs/survey-followup.csv")
+    if len(polygons) != 18 or len(local) != 214 or reviewed != 58:
         raise ValueError("Reconcile the new inventory with its source tables")
     with (ROOT / "results/kagawa_candidates.csv").open(
         encoding="utf-8-sig", newline=""
