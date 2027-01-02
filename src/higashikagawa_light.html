@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>東かがわ市 ｜ 建物高さマップ</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --ink:#163136; --quiet:#48626a; --paper:#fff; --bg:#f3f6f5; --rule:#d4dfe0;
+  --accent:#00645b; --on:#fff; --selected:#122c39; --focus:#ce5417;
+  --low:#50ae9c; --mid:#578fca; --high:#8567c7; --absent:#f2b643; --held:#de614a;
+  --c0:#e7eeee; --c1:#bfdad8; --c2:#80c2ba; --c3:#39a194; --c4:#007364;
+}
+@media(prefers-color-scheme:dark) {
+  :root {
+    --ink:#f0f4f3; --quiet:#bdcdd0; --paper:#172a32; --bg:#112229; --rule:#385056;
+    --accent:#70d8c7; --on:#0e292b; --selected:#fff; --focus:#ffac68;
+    --low:#50b7a8; --mid:#77aafa; --high:#ba97f9; --absent:#f9c458; --held:#ff7864;
+    --c0:#324750; --c1:#355f64; --c2:#488383; --c3:#47afa7; --c4:#83d7c9;
+  }
+}
+* {box-sizing:border-box}
+body {
+  margin:0 auto; max-width:1360px; padding:20px 28px;
+  font:14px/1.5 system-ui,"Yu Gothic UI",sans-serif; font-variant-numeric:tabular-nums;
+  color:var(--ink); background:var(--bg);
+}
+p,h1,h2,h3,dl,dd {margin:0}
+h1 {font-size:clamp(20px,2.2vw,29px); letter-spacing:.015em}
+h2 {font-size:19px} h3 {font-size:15px}
+a {color:var(--accent)} small,.sub,footer {font-size:12px; color:var(--quiet)}
+header,.row,.tools,.actions,.key,.pair,.numbers,.title {display:flex; align-items:center; gap:9px}
+header,.row,.tools {justify-content:space-between}
+header {margin-bottom:17px; gap:16px}
+.title {gap:12px} .emblem {color:var(--accent); width:42px; flex-shrink:0}
+.numbers {gap:21px} .numbers div {display:grid} .numbers span {font-size:12px;color:var(--quiet)}
+.numbers b {font-size:20px; letter-spacing:.01em}
+main {display:grid; grid-template-columns:minmax(0,1fr) 325px; gap:15px;align-items:start}
+article,aside {min-width:0}
+section,article {border:1px solid var(--rule); border-radius:13px; background:var(--paper);padding:16px}
+aside {display:grid; gap:12px}
+button,input,select {
+  padding:7px 10px; border-radius:7px; font:inherit; min-height:37px;
+  color:inherit; border:1px solid var(--rule); background:var(--paper); max-width:100%;
+}
+button,select {cursor:pointer} button {white-space:nowrap}
+button:hover,select:hover {border-color:var(--accent)}
+:focus-visible {outline:3px solid var(--focus); outline-offset:2px}
+button[aria-pressed=true],button.primary {color:var(--on); background:var(--accent); border-color:var(--accent)}
+button.primary:hover {filter:brightness(1.1)}
+.pair {gap:0} .pair button {border-radius:0; min-width:43px}
+.pair button:first-child {border-radius:7px 0 0 7px}
+.pair button:last-child {border-radius:0 7px 7px 0; border-left:0}
+.tools,.actions,.key {flex-wrap:wrap} .tools {margin-bottom:14px}
+#mesh {max-width:265px} #district {max-width:126px}
+#scene {position:relative;isolation:isolate;overflow:hidden; border-radius:9px; margin:10px 0 12px}
+#city {display:block; width:100%; height:auto; aspect-ratio:1.52; background:var(--bg); touch-action:none; cursor:grab}
+#city:active {cursor:grabbing}
+#pin,#compass,.scale {position:absolute;pointer-events:none;line-height:1.35}
+#pin {
+  transform:translate(-50%,-100%); padding:5px 9px; border-radius:5px;
+  color:var(--paper); background:var(--ink); font-size:12px; white-space:nowrap;
+  box-shadow:0 2px 7px #0e344833;
+}
+#target {
+  position:absolute; width:14px; height:14px; transform:translate(-50%,-50%);
+  border:2px solid var(--ink); border-radius:50%; box-shadow:0 0 0 2px var(--paper);
+  pointer-events:none;
+}
+#pin:after {
+  content:""; position:absolute; top:100%; left:calc(50% - 5px);
+  border:5px solid transparent; border-top-color:var(--ink);
+}
+#compass {top:12px;right:12px;text-align:center;font-size:11px;background:var(--paper);padding:4px 10px 7px;border-radius:25px}
+#north {display:block;width:16px;height:20px;margin-top:2px;fill:var(--accent)}
+.scale {left:12px; bottom:12px; font-size:11px; text-align:center; padding:4px 7px; background:var(--paper);border-radius:4px}
+#scale3d {display:block;border:solid var(--quiet);border-width:0 1px 2px;white-space:nowrap}
+.zoom {position:absolute;right:12px;bottom:12px;box-shadow:0 1px 6px #112f411a;border-radius:7px}
+.zoom button {padding:3px 10px;font-size:20px;min-width:38px}
+.key {gap:5px 14px;margin:11px 0 5px;font-size:13px}
+.key span {display:inline-flex;align-items:center;gap:5px}
+.key i {display:inline-block;width:12px;height:12px;background:var(--tone);border:1px solid #0002;border-radius:3px}
+.summary {display:flex;gap:15px;flex-wrap:wrap;font-size:13px;align-items:center;color:var(--quiet);margin-top:3px}
+.summary b {font-size:15px;color:var(--ink)}
+#result {margin-top:7px}
+#state {font-weight:650;color:var(--accent)}
+#measure {font-size:22px;font-weight:700;letter-spacing:.02em}
+#building {margin:6px 0 4px;overflow-wrap:anywhere}
+dl {display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:13px;margin:10px 0}
+dt {color:var(--quiet)} dd {text-align:right;overflow-wrap:anywhere}
+#reason {font-size:13px;border-left:3px solid var(--tone);padding:2px 0 2px 9px;line-height:1.55}
+#step,form {display:flex;align-items:center;gap:6px;margin-top:12px}
+#kind,input {flex:1 1 0; min-width:0}
+#step button {min-width:37px}
+#message {font-size:13px;color:var(--focus)}
+#locator {display:grid;gap:2px;max-width:295px;margin:11px auto;aspect-ratio:var(--ratio)}
+#locator button {padding:0;min-height:0;background:var(--level);border:0;border-radius:2px;cursor:pointer}
+#locator button[aria-current=true] {outline:2px solid var(--selected);outline-offset:1px;z-index:1;background:var(--absent)}
+#locator button:hover {outline:2px solid var(--accent);outline-offset:1px;z-index:2}
+.ramp {display:flex;align-items:center;gap:3px;white-space:nowrap}
+.ramp i {width:11px;height:11px;border-radius:2px}
+footer {padding:12px 0}footer p+p {margin-top:3px}
+@media(max-width:1020px) {
+  body {padding:15px} main {grid-template-columns:minmax(0,1fr) 288px;gap:10px}
+  .numbers {gap:10px} .numbers b {font-size:17px}
+  section,article {padding:13px} .tools {gap:7px} .actions {gap:5px}
+  #city {aspect-ratio:1.21} #mesh {max-width:210px} button,select {padding:7px 8px}
+}
+@media(max-width:815px) {
+  main {grid-template-columns:1fr} aside {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .numbers {display:none} #city {aspect-ratio:1.45} header {margin-bottom:10px}
+  button,input,select {min-height:42px}
+}
+@media(max-width:590px) {
+  body {padding:10px 8px} aside {grid-template-columns:1fr} section,article {padding:12px}
+  .title {gap:6px}.emblem {width:34px}.tools {align-items:stretch;margin-bottom:9px}
+  .tools .actions:first-child {width:100%; flex-wrap:nowrap}
+  #mesh {width:0; max-width:none;flex:1 1 0}
+  #district {max-width:110px} #city {aspect-ratio:1.04}
+  .summary {gap:2px 9px;font-size:12px}.summary b {font-size:13px}
+  .key {gap:4px 10px;font-size:12px} h2 {font-size:16px}
+  #locator {max-width:365px}.ramp i {width:9px;height:9px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="title">
+    <svg class="emblem" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 34l19 10 19-10M5 30V17l10-5 10 5v13l-10 5z" fill="currentColor" fill-opacity=".08"/>
+      <path d="M5 17l10 5 10-5M15 22v13m4-21V9l10-5 11 5v19l-11 6-4-2m-6-23 10 5 11-5M29 14v20"/>
+    </svg>
+    <div><p class="sub">香川県　2023年 都市計画基礎調査</p><h1>東かがわ市　建物高さマップ</h1></div>
+  </div>
+  <div class="numbers">
+    <div><span>市内の調査件数</span><b id="all"></b></div>
+    <div><span>立体あり</span><b id="solids"></b></div>
+    <div><span>高さ不明</span><b id="missing"></b></div>
+  </div>
+</header>
+<noscript>この地図にはJavaScriptが必要です。</noscript>
+<main>
+  <article>
+    <div class="tools">
+      <div class="actions">
+        <select id="district" aria-label="地区を含む区画を絞り込む"></select>
+        <select id="mesh" aria-label="表示区画を選択"></select>
+        <div class="pair">
+          <button id="prevCell" title="前の区画" aria-label="前の区画">‹</button>
+          <button id="nextCell" title="次の区画" aria-label="次の区画">›</button>
+        </div>
+      </div>
+      <div class="pair" role="group" aria-label="表示形式">
+        <button id="view3" aria-pressed="true">3D</button><button id="view2" aria-pressed="false">2D</button>
+      </div>
+    </div>
+    <div class="row">
+      <h2 id="names"></h2>
+      <span class="sub" id="rank"></span>
+    </div>
+    <div class="summary">
+      <span>区画内 <b id="total"></b></span><span>立体 <b id="known"></b></span>
+      <span>屋根の観測待ち <b id="waiting"></b></span><span>微小・高さ不明 <b id="tiny"></b></span>
+    </div>
+    <div id="scene">
+      <canvas id="city" tabindex="0" aria-label="建物の地図。矢印で回転と傾き、2Dでは移動。プラス・マイナスで拡大縮小、Homeで区画全体を表示。">建物の原資料IDからも詳細を検索できます。</canvas>
+      <span id="target" hidden aria-hidden="true"></span>
+      <span id="pin" hidden></span>
+      <span id="compass" aria-hidden="true">N<svg id="north" viewBox="0 0 16 20"><path d="M8 0L15 19L8 15L1 19Z"/></svg></span>
+      <span class="scale"><span id="scale3d"></span></span>
+      <div class="pair zoom">
+        <button id="farther" aria-label="縮小">−</button>
+        <button id="closer" aria-label="拡大">＋</button>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="pan" aria-pressed="false">移動</button>
+      <button id="fit">区画全体</button>
+      <button id="focus">選択棟を拡大</button>
+      <span id="hint" class="sub"></span>
+    </div>
+    <div class="key">
+      <span><i style="--tone:var(--low)"></i>5 m</span>
+      <span><i style="--tone:var(--mid)"></i>8 m</span>
+      <span><i style="--tone:var(--high)"></i>10 m以上</span>
+      <span><i style="--tone:var(--absent)"></i>観測待ち</span>
+      <span><i style="--tone:var(--held)"></i>要確認</span>
+    </div>
+    <p class="sub">1区画のみ表示。「位置のみ」は見えない外形のおおよその位置です。高さ不明は平面、3Dの地盤は水平です。</p>
+  </article>
+  <aside>
+    <section>
+      <div class="row"><h3>選択した建物</h3><span class="sub" id="identifier"></span></div>
+      <div id="result" aria-live="polite" aria-atomic="true">
+        <p id="building"></p>
+        <div class="row"><span id="measure"></span><span id="state"></span></div>
+        <dl>
+          <dt>階数・構造</dt><dd id="floors"></dd>
+          <dt>外形面積</dt><dd id="area"></dd>
+          <dt>底面標高</dt><dd id="base"></dd>
+          <dt>屋根標高</dt><dd id="roof"></dd>
+          <dt>外周の標高差</dt><dd id="relief"></dd>
+        </dl>
+        <p id="reason"></p>
+      </div>
+      <div id="step">
+        <select id="kind" aria-label="市内全体を対象に移動する建物の条件"></select>
+        <button id="prev" aria-label="条件に合う前の建物" title="前の建物">←</button>
+        <button id="next" aria-label="条件に合う次の建物" title="次の建物">→</button>
+      </div>
+      <form id="find">
+        <input type="text" id="query" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="市内の原資料ID" placeholder="市内の原資料ID">
+        <button class="primary" type="submit">検索</button>
+      </form>
+      <p id="message" role="status"></p>
+    </section>
+    <section>
+      <div class="row">
+        <h3>区画を選ぶ</h3>
+        <div class="ramp sub" aria-label="色が濃いほど屋根の観測待ちが多い">
+          少<i style="background:var(--c0)"></i><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i>多
+        </div>
+      </div>
+      <div id="locator" role="group" aria-label="市内の区画。北が上。ページ上部の選択欄でも移動できます。"></div>
+      <p class="sub">北が上。色の濃さは観測待ちの件数、黄色は表示中の区画です。数字は基準地域メッシュの番号です。</p>
+    </section>
+  </aside>
+</main>
+<footer>
+  <p id="coverage"></p>
+  <p>建物・推定高さは<a href="https://opendata.pref.kagawa.lg.jp/dataset/917.html" target="_blank" rel="noopener">香川県の都市計画基礎調査</a>（CC BY 4.0）、地盤は<a href="https://mapterhorn.com/attribution/" target="_blank" rel="noopener">© Mapterhorn</a>を加工。地盤原典の照合に<a href="https://maps.gsi.go.jp/legend/attension_dem5a_area.html" target="_blank" rel="noopener">国土地理院の標高データ範囲図</a>を使用。</p>
+</footer>
+<script id="metadata" type="application/json"><!--META--></script>
+<!--CELLS-->
+<script>
+"use strict";
+/*RENDERER*/
+/*VIEWER*/
+</script>
+</body>
+</html>

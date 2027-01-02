@@ -4,7 +4,24 @@
 
 [要確認7件の原資料との照合と高さ不明5,506件の判定](higashikagawa-review.md) ・ [調査区別の保留理由](../results/districts_37207_review.csv)
 
-## 地図を見る
+## 軽量版
+
+手元で生成した `work/higashikagawa/light.html` を開く。初期位置は**三本松・横内周辺のメッシュ51343206**。屋根の観測待ち221件、面積1㎡未満で高さ不明6件、推定高さあり1,334件の区画で、最初はその一部を拡大して表示する。
+
+- 「区画全体」で表示中の区画を見渡す。左の地区名で、該当地区を含む区画を絞り込める。地区の境界で切らず、同じ区画にある周辺地区の建物も一緒に描く。色付きの小さな区画図からも移動できる。
+- ドラッグで回転・傾きを変える。「移動」をオンにするとドラッグで移動できる。2Dでは北が上。地図にフォーカスした状態で矢印キー、＋・−、Homeも使える。
+- 外形を押すか、市内の原資料IDを入力して検索する。建物の詳細の下の選択欄と左右の矢印で、市内全体の観測待ち5,470件、高さ不明の微小外形36件、立体の要確認7件をそれぞれたどれる。「位置のみ」の印は、外形が1画素に満たない場合やほかの建物に隠れた場合の目安。面積は元の外形から計算した値を表示する。
+- 黄は屋根の観測待ち。赤は要確認で、微小外形や地盤の高低差が推定高さ以上の立体を含む。[地理院の標高データの原典](higashikagawa-sources.md)は屋根点群を探す手掛かり。表示する底面標高はMapterhornから求めた。高さ不明の5,506件には屋根標高も付けていない。
+
+### 読み込みと確認範囲
+
+HTMLは1ファイルで約4.24MB。起動時にファイル全体を読み、**選択中の1区画だけ**を建物データに変換して描く。WebGLや背景タイルは使わず、表示中に外部への通信は発生しない。描画時の横幅を操作中520画素、静止時1,120画素までに制限し、操作や表示領域などに変化がない間は再描画しない。背景付きの従来版は約12.90MB。サイズは今回の生成例で、CPU・メモリ使用量や速度の改善率は未計測。
+
+外形内の代表点で[基準地域メッシュ](higashikagawa-sources.md)に割り当て、境界をまたぐ外形を切らずに1回だけ表示する。観測待ちがある129区画と、観測待ちがない2区画の計131区画。最大は51342299の1,827件。周囲の区画を連続して見る場合は背景付きの地図を使う。
+
+2027年1月2日に元のGeoParquetと軽量版を照合し、28,039件の原資料ID、地区、用途、構造、階数、高さ、確認フラグが一致した。内側の穴は高さ不明の外形を含めて52個。表示用の座標は東西・南北の各軸で最大0.5mmの丸めがある。屋根の観測待ちの原典別件数と境界をまたぐ件数は[区画別集計](../results/mesh_37207_sources.csv)と一致した。
+
+## 背景付きの地図
 
 配布フォルダの `index.html` をWebGL 2対応ブラウザで開く。最初は三本松・湊周辺が表示される。地区名を選ぶと該当の調査区まで移動する。色は緑が5 m、青が8 m、オレンジが10 m以上。灰色の5,506件は高さ不明のため外形だけを示す。クリックすると調査区、用途、原資料のID、推定高さ、地盤標高などを確認できる。
 
@@ -14,6 +31,7 @@
 
 | ファイル | 内容 |
 | --- | --- |
+| `light.html` | 1区画ずつ描画するオフラインの2D・3D地図。原資料IDで市内を検索できる |
 | `index.html` | Webマップ。地図の表示地区を変えても、周囲の地区の建物は引き続き表示する |
 | `higashikagawa.parquet` | 全28,039件の元の2D外形、出典、地区、階数、高さ、底面・屋根標高、確認フラグを含むGeoParquet 1.0 |
 | `higashikagawa.city.json` | 屋根・底面・外壁と内壁を持つ22,533件のCityJSON 2.0のBuilding / Solid |
@@ -32,7 +50,7 @@
 
 ## 再作成
 
-Python 3.12とnpmを使い、リポジトリのルートで実行する。生成物は `work/higashikagawa/` に置く。Gitにはコード・文書・集計値だけを収録する。
+Python 3.12を使い、リポジトリのルートで実行する。生成物は `work/higashikagawa/` に置く。Gitにはコード・文書・集計値だけを収録する。
 
 1. [香川県の配布ページ](https://opendata.pref.kagawa.lg.jp/dataset/917.html)から「4市5町 5-1-1_建物用途現況_shp.zip」を取得し、`data/kagawa.zip` に置く。展開済みのSHPも指定できる。
 2. [Mapterhorn Terrainの配布ページ](https://mapterhorn.com/data-access/)で日本の `6-55-25.pmtiles` を確認する。全体は約58 GiB。東かがわ市周辺のズーム16だけを切り出す場合は、[PMTiles CLI](https://docs.protomaps.com/pmtiles/cli) で次のように取得できる。手元に全体のファイルがある場合はそのまま指定できる。
@@ -41,13 +59,25 @@ Python 3.12とnpmを使い、リポジトリのルートで実行する。生成
 pmtiles extract https://download.mapterhorn.com/6-55-25.pmtiles data/higashikagawa-dem.pmtiles --bbox=134.20,34.15,134.46,34.30 --minzoom=16 --maxzoom=16
 python -m pip install -r requirements.txt
 python src/higashikagawa.py data/kagawa.zip data/higashikagawa-dem.pmtiles
+python src/higashikagawa_light.py --fetch
+```
+
+軽量版の[生成処理](../src/higashikagawa_light.py)は[地盤データ原典の照合](higashikagawa-sources.md)と同じ範囲図を使用する。保存済みなら `--fetch` は不要。以下は背景付きの従来版を作る場合のみnpmで実行する。
+
+```powershell
 npm install --prefix work/maplibre --no-save --ignore-scripts maplibre-gl@5.24.0
 python src/build_map.py work/maplibre/node_modules/maplibre-gl/dist
+```
+
+軽量版のオフラインテストでは合成した外形とNode.jsを使用する。
+
+```powershell
 python -m unittest discover -s tests
+node --test --test-concurrency=1 tests/light_map.test.js tests/shimada_3d.test.js
 ```
 
 ## 出典と利用条件
 
 建物外形・属性は香川県土木部都市計画課 [都市計画基礎調査（土地利用・建物）](https://opendata.pref.kagawa.lg.jp/dataset/917.html)（CC BY 4.0）を加工。[GIS定義書 2ページ](https://opendata.pref.kagawa.lg.jp/dataset/917/resource/15932/GIS%E5%AE%9A%E7%BE%A9%E6%9B%B8.pdf#page=2) ・ [利用時の注意事項](https://opendata.pref.kagawa.lg.jp/dataset/917/resource/15925/%E3%83%87%E3%83%BC%E3%82%BF%E5%88%A9%E7%94%A8%E6%99%82%E3%81%AE%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85.pdf) ・ [利用規約](https://opendata.pref.kagawa.lg.jp/privacy.html)
 
-地盤標高は [© Mapterhorn](https://mapterhorn.com/attribution/) のTerrainタイルを加工。日本域の原資料には国土地理院「基盤地図情報（数値標高モデル）」が含まれる。[提供元の情報](https://github.com/mapterhorn/mapterhorn/tree/main/source-catalog)と[利用条件](https://mapterhorn.com/faq/)を参照。背景は国土地理院 [地理院タイル](https://maps.gsi.go.jp/development/ichiran.html)。表示には [MapLibre GL JS 5.24.0](https://github.com/maplibre/maplibre-gl-js/blob/v5.24.0/LICENSE.txt) を使用し、ライセンス表記をHTMLに同梱した。各データとライブラリにはそれぞれの利用条件が適用される。
+地盤標高は [© Mapterhorn](https://mapterhorn.com/attribution/) のTerrainタイルを加工。日本域の原資料には国土地理院「基盤地図情報（数値標高モデル）」が含まれる。[提供元の情報](https://github.com/mapterhorn/mapterhorn/tree/main/source-catalog)と[利用条件](https://mapterhorn.com/faq/)を参照。背景付きの地図では国土地理院 [地理院タイル](https://maps.gsi.go.jp/development/ichiran.html)と [MapLibre GL JS 5.24.0](https://github.com/maplibre/maplibre-gl-js/blob/v5.24.0/LICENSE.txt) を使用し、ライセンス表記をHTMLに同梱した。各データとライブラリにはそれぞれの利用条件が適用される。
