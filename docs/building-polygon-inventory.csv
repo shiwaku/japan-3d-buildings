@@ -1,4 +1,5 @@
 ﻿市区町村コード,都道府県,市町名,一次調査表の分類,ポリゴンの確認根拠,階数,高さ,PLATEAU掲載名との一致,配布ページ
+07202,福島県,会津若松市,配信要確認,市の建物現況SHP・DBF,KAISU（階数）,高さの項目なし,該当なし,https://data.data4citizen.jp/dataset/10400001
 20214,長野県,茅野市,未調査,2021年度建物用途KMZ,地上階数・地下階数,地上階数×3mの表示高,一致,https://data.bodik.jp/dataset/202142_r3tohsikeikakukmz
 22209,静岡県,島田市,建物資料,配布データ,地上（KAISU1）,検証では地上階数から推定,一致,https://opendata.pref.shizuoka.jp/dataset/11874.html
 37201,香川県,高松市,建物ポリゴン,GIS定義書2頁・配布データ,地上・地下,係数推定,一致,https://opendata.pref.kagawa.lg.jp/dataset/917.html
