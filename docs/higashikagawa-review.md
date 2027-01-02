@@ -29,6 +29,8 @@
 
 ## 屋根を含む点群の入手状況
 
+追記　[5,470件の外形と測量原典を照合](higashikagawa-sources.md)し、令和元年度と令和2年度の2事業まで絞り込んだ。屋根を含む原点群の提供条件は引き続き未確認。以下は照合前の調査記録。
+
 - [PLATEAUの公開一覧](https://www.mlit.go.jp/plateau/open-data/)の香川県欄で確認できたのは、さぬき市と高松市。掲載名から東かがわ市の公式モデルは確認できなかった。
 - 国土地理院の[公共測量記録](https://www.gsi.go.jp/common/000259979.pdf)のID `180726` は、東かがわ市の一部を含む航空レーザ測量で、事業期間は2020年7月30日～2021年2月26日。個別の飛行日や35調査区との重なりは未確認。[作成機関の使用承認一覧](https://service.gsi.go.jp/kiban/contents/screen/basismap/documents/shonin_20251031.pdf#page=1)の令和2年度、国地四公第39号は四国地方整備局四国山地砂防事務所の業務。別に[令和元年度の記録](https://service.gsi.go.jp/kiban/contents/screen/basismap/documents/shonin_R4.pdf)もある。
 - [香川県の業務仕様書9ページ](https://www.pref.kagawa.lg.jp/documents/13443/shiyousyo.pdf#page=9)には上記業務の成果が受注者への貸与資料として挙がっており、目的外使用を制限している。この記載だけでは一般利用や派生データの再配布の可否は判定できない。

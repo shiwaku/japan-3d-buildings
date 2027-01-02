@@ -54,6 +54,8 @@ PLATEAU CityGML の `bldg:lod1Solid` から最高標高と最低標高の差を�
 
 ## 全国の都市計画基礎調査
 
+[PLATEAUの建築物配信目録](docs/plateau-buildings.csv)に対象298市区町村の情報があり、うち1件はテスト表記でした。[地理院の点群・標高の範囲](docs/municipal-mesh.csv)も1,374件について集計しました。[集計方法、例外と利用条件](docs/source-coverage.md)をあわせてご覧ください。
+
 [1,374市区町村の調査台帳](docs/municipalities.csv) ・ [調査状況と再現手順](docs/national-inventory.md) ・ [点群の資料一覧](docs/point-cloud-sources.csv) ・ [高さの採用基準](docs/height-policy.md)
 
 国交省の都市別一覧にある1,528行を市区町村コードで整理しました。PLATEAUの掲載名と配布先のコードが一致したのは291市区町村です。建物の整備範囲や、各棟で利用できる高さは別に確認します。
@@ -79,6 +81,7 @@ FLATEAU V2 の `cal_height_m`、`cal_zmin_m`、`cal_zmax_m` と CityGML の立�
 
 - [島田市の追加3図郭](docs/shimada-review.md)では、30㎡未満の階数不明215棟のうち40棟を照合しました。平均絶対差は0.071 mでしたが、175棟は未照合です。追加688棟のうち24棟で、外形を0.5 m内側に縮めると屋根標高の中央値が1 mを超えて変わりました。
 - [東かがわ市の再点検](docs/higashikagawa-review.md)では、立体化した7件を保留しました。高さ不明5,506件のうち36件は外形の要確認、5,470件は屋根の観測待ちです。
+- [東かがわ市の航空レーザ測量の原典](docs/higashikagawa-sources.md)を2事業まで絞り込みました。[129メッシュの優先順](results/mesh_37207_sources.csv)のうち上位21メッシュに2,760件が集中しています。
 
 ## 出典とライセンス
 
