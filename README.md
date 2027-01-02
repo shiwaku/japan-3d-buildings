@@ -14,9 +14,11 @@
 
 ## 東かがわ市の3D建物マップ
 
+**軽量版**の `light.html` は、三本松・横内周辺の区画から始まります。市内を131区画に分け、選んだ1区画だけを2D・3Dで描画します。インターネット接続やWebGLは不要です。棟別データ入りのHTMLは手元で生成します。
+
 県の2023年調査に収録された建物外形28,039件のうち、推定高さのある **22,533件（80.36%）** を立体化しました。高さ不明の5,506件は外形のみ表示します。建物を選ぶと階数・推定高さ・底面標高・屋根標高を確認できます。東かがわ市の値は収録状況を示し、下記4市区の高さ精度の比較には含みません。
 
-[WebマップとGeoParquet・CityJSONの作成手順](docs/higashikagawa.md) ・ [市内の集計](results/higashikagawa.json) ・ [35調査区の内訳](results/districts_37207.csv)
+[軽量版の使い方](docs/higashikagawa.md#軽量版) ・ [WebマップとGeoParquet・CityJSONの作成手順](docs/higashikagawa.md) ・ [市内の集計](results/higashikagawa.json) ・ [35調査区の内訳](results/districts_37207.csv)
 
 [検証画像を見る](docs/validation.md) ・ [全国の調査対象と保有状況](docs/public-data-survey.md) ・ [比較結果の CSV](results/summary.csv) ・ [データの出典と再現手順](docs/reproduce.md) ・ [ライセンス](LICENSE)
 

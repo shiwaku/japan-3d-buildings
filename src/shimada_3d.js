@@ -1,5 +1,5 @@
 // Orthographic extrusion of the same survey polygons used by the plan view.
-// Coordinates are metres east and south of the NW sheet corner. Height is above
+// Coordinates are metres east and south of a local origin. Height is above
 // one common horizontal plane. No point cloud, terrain service or GPU is needed.
 const Shimada3D = (() => {
   "use strict";
@@ -19,10 +19,32 @@ const Shimada3D = (() => {
       : {x:200, y:150, span:530, yaw:-.48, elevation:.68};
   }
 
+  // Survey meshes vary in extent. Fit their projected bounds including roofs.
+  function extent(shapes) {
+    let left=Infinity, right=-Infinity, top=Infinity, bottom=-Infinity;
+    for (const s of shapes) {
+      left=Math.min(left,s.x-s.width/2); right=Math.max(right,s.x+s.width/2);
+      top=Math.min(top,s.y-s.length/2); bottom=Math.max(bottom,s.y+s.length/2);
+    }
+    return {left,right,top,bottom};
+  }
+
+  function fitArea(bounds, plan, w, h, tallest) {
+    const {left,right,top,bottom}=bounds;
+    const yaw=plan ? 0 : -.38, elevation=plan ? Math.PI/2 : .76;
+    const co=Math.abs(Math.cos(yaw)), si=Math.abs(Math.sin(yaw));
+    const dx=right-left, dy=bottom-top;
+    const span=Math.max(90,1.1*Math.min(w,h*1.58)*Math.max(
+      (dx*co+dy*si)/w,
+      ((dx*si+dy*co)*Math.sin(elevation)+2*tallest*Math.cos(elevation))/(h*.89)
+    ));
+    return {x:(left+right)/2,y:(top+bottom)/2,yaw,elevation,span};
+  }
+
   function projection(camera, w, h) {
     const {x,y,yaw,elevation,span} = camera;
     const co = Math.cos(yaw), si = Math.sin(yaw);
-    const pitch = Math.sin(elevation), rise = Math.cos(elevation);
+    const pitch = Math.sin(elevation), rise = elevation===Math.PI/2 ? 0 : Math.cos(elevation);
     const scale = Math.min(w, h * 1.58) / span;
     const ox = w / 2, oy = h * .55;
     // At fixed screen x and y the nearest surface has the greatest visible height.
@@ -49,7 +71,7 @@ const Shimada3D = (() => {
     };
   }
 
-  function render(shapes, styles, camera, w, h, selected, dark) {
+  function render(shapes, styles, camera, w, h, selected, dark, openGrid=false) {
     const P = projection(camera,w,h);
     const pixels = new Uint32Array(w*h), hit = new Uint16Array(w*h);
     const depth = new Float32Array(w*h);
@@ -63,13 +85,13 @@ const Shimada3D = (() => {
     const u = P.offset(1,0), v = P.offset(0,1);
     const origin = P.offset(.5-w/2,.5-h*.55);
     const lineX = .45 * Math.hypot(u[0],v[0]), lineY = .45 * Math.hypot(u[1],v[1]);
-    const step = P.scale < 2 ? 50 : 25;
+    const step = openGrid && P.scale < 1 ? 100 : P.scale < 2 ? 50 : 25;
     for (let j=0; j<h; j++) {
       let x = camera.x+origin[0]+v[0]*j, y = camera.y+origin[1]+v[1]*j;
       for (let i=0; i<w; i++, x+=u[0], y+=u[1]) {
         const k = w*j+i;
-        if (x < 0 || y < 0 || x > 400 || y > 300) pixels[k]=outside;
-        else if (Math.min(x,400-x)<2*lineX || Math.min(y,300-y)<2*lineY) pixels[k]=border;
+        if (!openGrid && (x < 0 || y < 0 || x > 400 || y > 300)) pixels[k]=outside;
+        else if (!openGrid && (Math.min(x,400-x)<2*lineX || Math.min(y,300-y)<2*lineY)) pixels[k]=border;
         else if (Math.abs(x-step*Math.round(x/step)) < lineX ||
                  Math.abs(y-step*Math.round(y/step)) < lineY) pixels[k]=grid;
         else pixels[k]=floor;
@@ -148,17 +170,35 @@ const Shimada3D = (() => {
     return {rgba:new Uint8ClampedArray(pixels.buffer), hit, visible, projection:P};
   }
 
-  return {footprint, home, projection, render, clamp};
+  return {footprint, home, projection, render, clamp, extent, fitArea};
 })();
 
 // Redraw on demand. Dragging uses a smaller buffer and pointer picks use the
 // visible surface IDs, including walls. At rest there is no animation loop.
-function createShimadaView(onPick) {
+function createShimadaView(onPick, {mesh=false}={}) {
   const {footprint,home,projection,render,clamp} = Shimada3D;
   const canvas=byId("city"), ctx=canvas.getContext("2d",{alpha:false});
   const theme=window.matchMedia("(prefers-color-scheme:dark)");
   let sets=[], shapes=[], source=null, selected=-1, styles=[], camera=home();
   let frame=null, pending=0, fullRes=0, drag=null, active=false;
+  let bounds={left:0,right:400,top:0,bottom:300}, tallest=0, plan=false;
+  let lastPose, fitted=false, panMode=false;
+  function overview() {
+    if (!mesh) return home();
+    return Shimada3D.fitArea(bounds,plan,canvas.clientWidth||800,canvas.clientHeight||540,tallest);
+  }
+  function fit() {
+    camera=overview();
+    fitted=mesh;
+    redraw();
+  }
+  function setPlan(value) {
+    if (!mesh || plan===value) return;
+    plan=value;
+    if (plan) lastPose={yaw:camera.yaw,elevation:camera.elevation};
+    Object.assign(camera,plan ? {yaw:0,elevation:Math.PI/2} : lastPose);
+    if (fitted) fit(); else redraw();
+  }
   function redraw(moving=false) {
     if (!active) return;
     clearTimeout(fullRes);
@@ -168,11 +208,13 @@ function createShimadaView(onPick) {
       pending=0;
       if (!active || !canvas.clientWidth) return;
       // A bounded high resolution pass improves edges after interaction.
-      const w=Math.min(moving ? 680 : 1440, Math.round(canvas.clientWidth*(moving ? 1 : 2)));
+      const limit=mesh ? (moving ? 520 : 1120) : (moving ? 680 : 1440);
+      const w=Math.min(limit, Math.round(canvas.clientWidth*(moving ? 1 : 2)));
       const h=Math.round(w*canvas.clientHeight/canvas.clientWidth);
       if (w<=0 || h<=0) return;
       if (canvas.width!==w || canvas.height!==h) {canvas.width=w;canvas.height=h;}
-      frame=render(shapes,styles,camera,w,h,selected,theme.matches);
+      if (fitted) camera=overview();
+      frame=render(shapes,styles,camera,w,h,selected,theme.matches,mesh);
       ctx.putImageData(new ImageData(frame.rgba,w,h),0,0);
       const P=frame.projection, r=canvas.clientWidth/w;
       const unit=[100,50,20,10,5,2,1].find(m=>m*P.scale<w*.19) || 1;
@@ -180,13 +222,26 @@ function createShimadaView(onPick) {
       put("scale3d",unit+" m");
       byId("north").style.transform="rotate("+P.north+"rad)";
       const pin=byId("pin");
-      pin.hidden=!frame.visible;
-      if (frame.visible) {
+      pin.hidden=true;
+      const target=mesh ? byId("target") : null;
+      if (target) target.hidden=true;
+      if (shapes[selected] && (mesh || frame.visible)) {
         const shape=shapes[selected];
         const level=styles[selected].height;
         const [x,y]=P.project(shape.x,shape.y,level || 0);
-        const top = Math.min(...shape.rings.flat().map(p=>P.project(p[0],p[1],level || 0)[1]));
+        if (!frame.visible) {
+          // The selected outline may be below pixel size or behind another roof.
+          if (x<0 || x>=w || y<0 || y>=h) return;
+          target.hidden=false;
+          target.style.left=x*r+"px";
+          target.style.top=y*r+"px";
+        }
+        pin.hidden=false;
+        const top=frame.visible
+          ? Math.min(...shape.rings.flat().map(p=>P.project(p[0],p[1],level || 0)[1]))
+          : y-5/r;
         pin.textContent = "ID "+sets[selected].source_id+"  ·  "+(level==null ? "高さなし" : metres(level));
+        if (!frame.visible) pin.textContent="ID "+sets[selected].source_id+"  ·  位置のみ";
         pin.style.left=clamp(x*r,78,canvas.clientWidth-78)+"px";
         pin.style.top=clamp(Math.min(y,top)*r-7,36,canvas.clientHeight-12)+"px";
       }
@@ -197,7 +252,14 @@ function createShimadaView(onPick) {
     if (switched) {
       sets=next;
       shapes=sets.map(b=>footprint(b.path));
-      camera=home();
+      if (mesh) {
+        bounds=Shimada3D.extent(shapes);
+        tallest=heights.reduce((a,b)=>Math.max(a,b||0),0);
+        fitted=true;
+        frame=null;
+        drag=null;
+      }
+      camera=overview();
     }
     active=show;
     selected=index;
@@ -209,24 +271,32 @@ function createShimadaView(onPick) {
     styles=sets.map((b,i)=>({height:heights[i],color:color[tones[i]]}));
     redraw();
   }
-  function focus(reset=false) {
-    const pose=home(shapes[selected]);
-    if (!reset) {pose.yaw=camera.yaw;pose.elevation=camera.elevation;}
+  function focus(reset=false, span=null) {
+    if (!shapes[selected]) return fit();
+    fitted=false;
+    const shape=shapes[selected], pose=home(shape);
+    if (mesh) {
+      if (span) pose.span=Math.max(pose.span,span);
+      else if (sets[selected].area<1) pose.span=Math.max(10,Math.max(shape.width,shape.length)*3.2,(styles[selected].height||0)*5);
+      else pose.span=Math.max(pose.span,Math.max(shape.width,shape.length)*3.2,(styles[selected].height||0)*5);
+    }
+    if (plan || !reset) {pose.yaw=camera.yaw;pose.elevation=camera.elevation;}
     camera=pose;
     redraw();
   }
   function zoom(factor, dx=0, dy=0, moving=false) {
     const w=canvas.clientWidth, h=canvas.clientHeight;
     const before=projection(camera,w,h).offset(dx,dy);
-    camera.span=clamp(camera.span*factor,45,700);
+    fitted=false;
+    camera.span=clamp(camera.span*factor,mesh ? 10 : 45,mesh ? Math.max(2400,overview().span*1.25) : 700);
     const after=projection(camera,w,h).offset(dx,dy);
-    camera.x=clamp(camera.x+before[0]-after[0],0,400);
-    camera.y=clamp(camera.y+before[1]-after[1],0,300);
+    camera.x=clamp(camera.x+before[0]-after[0],bounds.left,bounds.right);
+    camera.y=clamp(camera.y+before[1]-after[1],bounds.top,bounds.bottom);
     redraw(moving);
   }
   byId("farther").addEventListener("click",()=>zoom(1.35));
   byId("closer").addEventListener("click",()=>zoom(1/1.35));
-  byId("fit").addEventListener("click",()=>{camera=home();redraw();});
+  byId("fit").addEventListener("click",fit);
   byId("focus").addEventListener("click",()=>focus());
   canvas.addEventListener("wheel",e=>{
     e.preventDefault();
@@ -238,7 +308,7 @@ function createShimadaView(onPick) {
   canvas.addEventListener("pointerdown",e=>{
     if (drag || !e.isPrimary) return;
     drag={id:e.pointerId, x:e.clientX, y:e.clientY, initial:{...camera},
-          pan:e.button!==0||e.shiftKey, moved:false};
+          pan:e.button!==0||e.shiftKey||plan||panMode, choose:e.button===0&&!e.shiftKey, moved:false};
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener("pointermove",e=>{
@@ -246,11 +316,12 @@ function createShimadaView(onPick) {
     const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
     if (!drag.moved && Math.hypot(dx,dy)<4) return;
     drag.moved=true;
+    fitted=false;
     const c=drag.initial;
     if (drag.pan) {
       const delta=projection(c,canvas.clientWidth,canvas.clientHeight).offset(dx,dy);
-      camera.x=clamp(c.x-delta[0],0,400);
-      camera.y=clamp(c.y-delta[1],0,300);
+      camera.x=clamp(c.x-delta[0],bounds.left,bounds.right);
+      camera.y=clamp(c.y-delta[1],bounds.top,bounds.bottom);
     } else {
       camera.yaw=c.yaw+dx*.008;
       camera.elevation=clamp(c.elevation+dy*.005,.22,1.49);
@@ -259,7 +330,7 @@ function createShimadaView(onPick) {
   });
   canvas.addEventListener("pointerup",e=>{
     if (!drag || drag.id!==e.pointerId) return;
-    const click=!drag.moved && !drag.pan;
+    const click=!drag.moved && drag.choose;
     drag=null;
     if (click && frame) {
       const box=canvas.getBoundingClientRect();
@@ -272,20 +343,27 @@ function createShimadaView(onPick) {
   });
   canvas.addEventListener("lostpointercapture",()=>{drag=null;});
   canvas.addEventListener("keydown",e=>{
-    switch (e.key) {
+    if (plan && e.key.startsWith("Arrow")) {
+      const d=camera.span*.1;
+      const dx=e.key==="ArrowRight" ? d : e.key==="ArrowLeft" ? -d : 0;
+      const dy=e.key==="ArrowDown" ? d : e.key==="ArrowUp" ? -d : 0;
+      camera.x=clamp(camera.x+dx,bounds.left,bounds.right);
+      camera.y=clamp(camera.y+dy,bounds.top,bounds.bottom);
+    } else switch (e.key) {
       case "ArrowLeft": camera.yaw-=.16;break;
       case "ArrowRight": camera.yaw+=.16;break;
       case "ArrowUp": camera.elevation=clamp(camera.elevation+.1,.22,1.49);break;
       case "ArrowDown": camera.elevation=clamp(camera.elevation-.1,.22,1.49);break;
       case "+":case "=":zoom(1/1.35);break;
       case "-":zoom(1.35);break;
-      case "Home": camera=home();break;
+      case "Home": e.preventDefault();fit();return;
       default:return;
     }
+    fitted=false;
     e.preventDefault();
     redraw();
   });
   new ResizeObserver(()=>redraw()).observe(canvas);
   theme.addEventListener("change",()=>{if(active && source) set(sets,selected,true,source.heights,source.tones);});
-  return {set,focus};
+  return {set,focus,setPlan,setPan(value){panMode=value;}};
 }
