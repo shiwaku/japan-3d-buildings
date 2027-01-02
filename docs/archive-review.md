@@ -31,6 +31,8 @@
 
 [今回のPLATEAU配信目録](plateau-buildings.csv)には会津若松市の建築物モデルを確認できなかった。[公共測量の記録・審査終了成果](airborne-records.md)では市の一部を含む4事業が見つかった。ID 176298は森林計画、185007は砂防計画、178150・183622は河川管理。183622には航空レーザ測深も含まれる。[事業期間と計画機関](airborne-projects.csv)と[対象自治体](municipal-airborne.csv)からの候補であり、市街地の屋根点を含む範囲や一般提供・再配布条件は未確認。
 
+続く[東京・福岡の69件の調査](regional-surveys.md)では集計表と配布案内を確認した。基礎調査の建物外形を確認した自治体数は19市町のままである。
+
 ## ほかの46市町村
 
 - **山口県17市町**。[2022年度の結果](https://yamaguchi-opendata.jp/ckan/dataset/toshikeikakukisotyousa)（CC BY）を加工。[調査用定義書117頁](https://yamaguchi-opendata.jp/ckan/dataset/74825ef9-5bca-4170-94e5-178fef432bb2/resource/bbec1605-071b-4974-8c07-a40455a55834/download/jisshiyouryou_and_datateigisyo.pdf#page=117)には `FLOOR_U`、`FLOOR_D`、`TATE_HIGH` がある。公開版の `C04011` には各市町に5つのSHPがあり、02（階数）と05（高さ）の全34件のDBF末尾の列は、同ページの公開属性定義書の53・72行と一致した。字名と階数別17列または高さ別12列で、階数・高さとも3,861行。2表の行数を合算しない。建物ファイルの表記はR03が6市町、R04が11市町。

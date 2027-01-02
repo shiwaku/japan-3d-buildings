@@ -47,6 +47,10 @@
 !/results/metadata_37207.csv
 !/results/metadata_37207_districts.csv
 !/results/storeys_07202.csv
+!/results/virtual-tiles.csv
+!/results/virtual-heights.csv
+!/results/virtual-areas.csv
+!/results/virtual-components.csv
 !/results/tiles_*.csv
 !/results/higashikagawa.json
 !/results/districts_37207.csv

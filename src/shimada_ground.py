@@ -21,13 +21,20 @@ def tag(xleft, ytop):
     return f"08od{y // 10}{x // 10}{y % 10}{x % 10}"
 
 
-def read_tile(file, xleft, ytop):
+def read_tile(file, xleft, ytop, *, expected_tile=None):
     with ZipFile(file) as z:
-        payload = z.read(next(n for n in z.namelist() if n.lower().endswith(".txt")))
+        members = [n for n in z.namelist() if n.lower().endswith(".txt")]
+        if expected_tile and (
+            len(members) != 1 or Path(members[0]).stem.upper() != expected_tile
+        ):
+            raise ValueError(f"Unexpected grid member in {file}")
+        payload = z.read(members[0])
     t = pac.read_csv(
         BytesIO(payload),
         read_options=pac.ReadOptions(
-            column_names=["seq", "x", "y", "z", "flag"], block_size=1 << 20
+            column_names=["seq", "x", "y", "z", "flag"],
+            block_size=1 << 20,
+            use_threads=False,
         ),
         convert_options=pac.ConvertOptions(
             column_types={
@@ -44,6 +51,13 @@ def read_tile(file, xleft, ytop):
     row = np.rint((ytop - y) * 2 - 0.5).astype(int)
     if ((row < 0) | (row >= 600) | (col < 0) | (col >= 800)).any():
         raise ValueError(file.name)
+    if expected_tile and (
+        len(row) != 600 * 800
+        or not np.all(np.bincount(row * 800 + col, minlength=480000) == 1)
+        or not np.allclose(x, xleft + 0.25 + col / 2, atol=1e-5, rtol=0)
+        or not np.allclose(y, ytop - 0.25 - row / 2, atol=1e-5, rtol=0)
+    ):
+        raise ValueError(f"Expected a complete 0.5 m grid for {expected_tile}")
     h = t["z"].to_numpy()
     ok = (t["flag"].to_numpy() != -9999) & (h > -100) & (h < 4000)
     arr = np.full((600, 800), np.nan)
@@ -86,17 +100,22 @@ def estimate(geo, folder):
         )
         if l % 40 == 0 or l == len(first):
             print(l, "/", len(first), name, flush=True)
+    return (*ground_range(z, index, len(geo)), pd.DataFrame(records))
+
+
+def ground_range(z, index, size):
+    """Leave the base undefined if any point along the boundary lacks support."""
     good = np.isfinite(z)
-    low = np.full(len(geo), np.inf)
-    high = np.full(len(geo), -np.inf)
+    low = np.full(size, np.inf)
+    high = np.full(size, -np.inf)
     np.minimum.at(low, index[good], z[good])
     np.maximum.at(high, index[good], z[good])
-    coverage = np.bincount(index[good], minlength=len(geo)) / np.maximum(
-        np.bincount(index, minlength=len(geo)), 1
+    coverage = np.bincount(index[good], minlength=size) / np.maximum(
+        np.bincount(index, minlength=size), 1
     )
     low[coverage < 1] = np.nan
     high[coverage < 1] = np.nan
-    return low, high - low, coverage, pd.DataFrame(records)
+    return low, high - low, coverage
 
 
 if __name__ == "__main__":

@@ -159,3 +159,63 @@ test("all roofs and corners fit both portrait and landscape extents",()=>{
     }
   }
 });
+
+function virtualDemo() {
+  const fixed={source_id:"001",path:pathA,area:600,kind:"0",lp_h_m:2.3,
+      reference_m:null,base_m:20,lp_roof_m:22.3,point_count:990,shift_m:null,
+      lp_status:"estimated",flags:"",delta_m:null};
+  const compare={...fixed,source_id:"002",path:pathB,kind:"2",lp_h_m:5.5,
+      reference_m:7,delta_m:-1.5,shift_m:1.1,flags:"boundary"};
+  const withheld={...fixed,lp_h_m:null,lp_status:"nonpositive",lp_roof_m:19};
+  const data={"22224":{tile:"08OD5097",city:"菊川市",rows:[fixed,compare]},
+              "22214":{tile:"08OD2464",city:"藤枝市",rows:[withheld]}};
+  return viewer(src("virtual_map.html")
+    .replace("/*DATA*/",()=>JSON.stringify(data))
+    .replace("/*RENDERER*/",()=>src("shimada_3d.js"))
+    .replace("/*CONTROLS*/",()=>src("virtual_map.js")),340,270);
+}
+
+test("point pilot keeps fixed heights out of comparisons and changes view on demand",()=>{
+  const {el,draw,run,click}=virtualDemo();
+  const first=draw();
+  assert.match(el("cityname").textContent,/菊川市/);
+  assert.match(el("stats").textContent,/2件中1件を比較。平均絶対差 1.50 m/);
+  assert.equal(el("state").textContent,"一律3mの補完候補");
+  assert.equal(el("diff").textContent,"—");
+  assert.equal(run("heights[0]"),2.3);
+  el("mode").value="model";
+  el("mode").fire("change");
+  draw();
+  assert.equal(run("heights[0]"),3);
+  assert.equal(run("heights[1]"),7);
+  el("mode").value="delta";
+  el("mode").fire("change");
+  draw();
+  assert.equal(run("heights[0]"),null);
+  assert.equal(run("colors[1]"),"lower");
+  click("next");
+  draw();
+  assert.equal(el("diff").textContent,"-1.50 m");
+  assert.match(el("reason").textContent,/1m超/);
+  click("solid");
+  const solid=draw();
+  assert.notDeepEqual(first.rgba,solid.rgba);
+  assert.equal(el("solid")["aria-pressed"],"true");
+  click("focus"); draw();
+  click("fit"); draw();
+  click("plan"); draw();
+  assert.equal(el("plan")["aria-pressed"],"true");
+});
+
+test("point pilot replaces the active area and explains unestimated heights",()=>{
+  const {el,draw,run}=virtualDemo();
+  draw();
+  el("location").value="22214";
+  el("location").fire("change");
+  draw();
+  assert.equal(el("building").children.length,1);
+  assert.match(el("reason").textContent,/標高差/);
+  assert.equal(run("heights[0]"),null);
+  assert.equal(run("colors[0]"),"missing");
+  assert.equal(el("height").textContent,"—");
+});

@@ -79,7 +79,8 @@ def samples(polygons, chunks):
             # Each point belongs to every containing footprint. Boundaries are excluded.
             order = np.argsort(poly, kind="stable")
             z = np.asarray(pts.z)[ok][pt[order]]
-            ground += np.bincount(poly[c[ok][pt] == 2], minlength=len(tree))
+            # Empty inner buffers are not indexed. Query IDs still refer to input rows.
+            ground += np.bincount(poly[c[ok][pt] == 2], minlength=len(polygons))
             keys, start = np.unique(poly[order], return_index=True)
             for i, part in zip(keys, np.split(z, start[1:])):
                 values[i].append(part)
@@ -102,6 +103,11 @@ def samples(polygons, chunks):
 
 
 def read_tile(archive, tile, polygons):
+    return read_original(archive, tile, polygons, tile_bounds(tile), source_url(tile))
+
+
+def read_original(archive, tile, polygons, expected_bounds, url):
+    """Read one pinned original LAS, checking the sheet independently of the LAS header."""
     with ZipFile(archive) as z:
         las = [i for i in z.infolist() if i.filename.lower().endswith(".las")]
         if len(las) != 1 or Path(las[0].filename).stem.upper() != tile:
@@ -117,7 +123,7 @@ def read_tile(archive, tile, polygons):
             # These original tiles have no CRS tag. Check their extent against the
             # published national grid and the coordinate system documented by AIGID.
             bbox = np.r_[header.mins[:2], header.maxs[:2]]
-            if not np.allclose(bbox, tile_bounds(tile), atol=0.05, rtol=0):
+            if not np.allclose(bbox, expected_bounds, atol=0.05, rtol=0):
                 raise ValueError(f"Point bounds disagree with {tile}: {bbox}")
             obs, classes, dropped = samples(polygons, f.chunk_iterator(65536))
             if sum(classes.values()) != header.point_count:
@@ -134,7 +140,7 @@ def read_tile(archive, tile, polygons):
                 "zip_bytes": archive.stat().st_size,
                 "las_crc32": f"{las[0].CRC:08x}",
                 "las_created": str(header.creation_date),
-                "url": source_url(tile),
+                "url": url,
             }
     return obs, record
 

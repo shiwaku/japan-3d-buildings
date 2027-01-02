@@ -1,0 +1,4 @@
+﻿code,city,tile,points,dropped,class_counts,zip_bytes,las_crc32,las_created,url,grid_valid,grid_url
+22214,藤枝市,08OD2464,3621193,0,2=1343482|6=2277711,53603582,5f8c0cbb,2022-03-28,https://virtual-shizuoka.s3.ap-northeast-1.amazonaws.com/2021/LP/Original/08/OD/24/08OD2464.zip,479796,https://virtual-shizuoka.s3.ap-northeast-1.amazonaws.com/2021/LP/Grid/08/OD/24/08OD2464.zip
+22224,菊川市,08OD5097,3156221,0,2=1170452|6=1985769,53573156,04fa40f7,2022-09-20,https://virtual-shizuoka.s3.ap-northeast-1.amazonaws.com/2021/LP/Original/08/OD/50/08OD5097.zip,480000,https://virtual-shizuoka.s3.ap-northeast-1.amazonaws.com/2021/LP/Grid/08/OD/50/08OD5097.zip
+22461,森町,08OC3609,3907681,0,2=579902|6=3327779,70523731,5014bddf,2022-02-28,https://virtual-shizuoka.s3.ap-northeast-1.amazonaws.com/2021/LP/Original/08/OC/36/08OC3609.zip,461550,https://virtual-shizuoka.s3.ap-northeast-1.amazonaws.com/2021/LP/Grid/08/OC/36/08OC3609.zip

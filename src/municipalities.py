@@ -183,6 +183,26 @@ def apply_followup(areas, local, path):
     return len(seen)
 
 
+def shizuoka_checks(areas, path):
+    checks = {}
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            code = row["市区町村コード"]
+            key = ("静岡県", row["市町名"])
+            if code in checks or key not in areas or areas[key][0] != code:
+                raise ValueError(f"Unexpected Shizuoka municipality {code}")
+            if row["実測データ照合図郭"]:
+                status = ("航空レーザ1図郭", "0.5m格子")
+            elif int(row["同一図郭内"]) > 0:
+                status = ("2021年分の配布図郭のみ照合", "2021年分の配布図郭のみ照合")
+            else:
+                status = ("2021年分で該当図郭なし", "2021年分で該当図郭なし")
+            checks[code] = (*status, "virtual-shizuoka.md")
+    if set(checks) != {v[0] for k, v in areas.items() if k[0] == "静岡県"}:
+        raise ValueError("Incomplete Shizuoka table")
+    return checks
+
+
 def generate(folder, out):
     areas = official_rows(folder)
     entries = portal(folder / "plateau.html")
@@ -197,6 +217,11 @@ def generate(folder, out):
     archives = apply_followup(areas, local, ROOT / "docs/archive-checks.csv")
     if len(polygons) != 19 or len(local) != 214 or reviewed != 58 or archives != 47:
         raise ValueError("Reconcile the new inventory with its source tables")
+    regional = apply_followup(areas, local, ROOT / "docs/regional-surveys.csv")
+    if regional != 69 or len(local) != 283:
+        raise ValueError("Recheck the Tokyo and Fukuoka additions")
+    # The previous Shimada seven-sheet study remains the main record for 22209.
+    pilots = {**shizuoka_checks(areas, ROOT / "docs/virtual-mesh.csv"), **PILOTS}
     with (ROOT / "results/kagawa_candidates.csv").open(
         encoding="utf-8-sig", newline=""
     ) as f:
@@ -222,7 +247,7 @@ def generate(folder, out):
             if code == "22209":
                 survey[4] = "ZIP内SHP"
         level = "資料あり" if pref in cloud else "記録なし"
-        pilot = PILOTS.get(code, ("未調査", "未調査", ""))
+        pilot = pilots.get(code, ("未調査", "未調査", ""))
         rows.append(
             [code, pref, city, zones, match, year, link, *survey, level, *pilot]
         )

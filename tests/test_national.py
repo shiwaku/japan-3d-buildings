@@ -52,7 +52,7 @@ class InventoryTests(unittest.TestCase):
             r["市区町村コード"] for r in read("docs/building-polygon-inventory.csv")
         }
         self.assertEqual(confirmed, expected)
-        self.assertEqual(sum(bool(r["基礎調査資料URL"]) for r in rows), 214)
+        self.assertEqual(sum(bool(r["基礎調査資料URL"]) for r in rows), 283)
         self.assertEqual(sum(r["市区町村コード"] in confirmed for r in links), 5)
         for r in rows:
             if r["検証資料"]:
