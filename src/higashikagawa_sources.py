@@ -136,7 +136,7 @@ def group_summaries(data, reviewed):
     return table, grid
 
 
-def run(source, paths, out):
+def pending(source, paths):
     pa.set_cpu_count(1)
     pa.set_io_thread_count(1)
     g = gpd.read_parquet(source, use_threads=False)
@@ -181,6 +181,11 @@ def run(source, paths, out):
     data["mesh3"], data["crosses_mesh"] = mesh_assignments(shapes, centers)
     data["pending"] = 1
     data["under30_m2"] = g.area_m2.lt(30).astype(int)
+    return g, data, reviewed
+
+
+def run(source, paths, out):
+    _, data, reviewed = pending(source, paths)
     table, grid = group_summaries(data, reviewed)
     save(table, out / "districts_37207_sources.csv")
     save(grid, out / "mesh_37207_sources.csv")

@@ -36,18 +36,20 @@
 
 ## 3. 建物ポリゴンの公開を確認できた市町
 
-今回の調査で確認できたのは **少なくとも16市町**。このうち **高松市・さぬき市・島田市の3市** が一次調査時の [PLATEAU 公開一覧](https://www.mlit.go.jp/plateau/open-data/) と一致した。
+今回の調査で確認できたのは **少なくとも18市町**。このうち **高松市・さぬき市・島田市・宗像市・茅野市の5市** が一次調査時の [PLATEAU 公開一覧](https://www.mlit.go.jp/plateau/open-data/) と一致した。
 
 | 配布元と確認方法 | 対象市町 | 階数・高さ | PLATEAU 掲載名と一致 |
 | --- | --- | --- | --- |
 | [香川県](https://opendata.pref.kagawa.lg.jp/dataset/917.html)・[GIS定義書 2ページ](https://opendata.pref.kagawa.lg.jp/dataset/917/resource/15932/GIS%E5%AE%9A%E7%BE%A9%E6%9B%B8.pdf#page=2) | 高松市、坂出市、善通寺市、東かがわ市、土庄町、小豆島町、宇多津町、綾川町、琴平町 | 地上・地下階数あり。「建物高さ1」は地上階数に係数を掛けた推定値 | 高松市 |
 | [香川県](https://opendata.pref.kagawa.lg.jp/dataset/917.html)・[GIS定義書 3ページ](https://opendata.pref.kagawa.lg.jp/dataset/917/resource/15932/GIS%E5%AE%9A%E7%BE%A9%E6%9B%B8.pdf#page=3) | 丸亀市、観音寺市、さぬき市、三豊市、三木町、多度津町 | 階数・高さの項目なし | さぬき市 |
 | [静岡県島田市](https://opendata.pref.shizuoka.jp/dataset/11874.html)・[配布データの読込処理](../src/shimada.py) | 島田市 | 地上階数 `KAISU1` を確認。検証では 999 を欠損として高さを推定 | 島田市 |
+| [福岡県宗像市](https://www.city.munakata.lg.jp/kiji0037569/index.html)・[2年度のSHPを照合](survey-transfer.md) | 宗像市 | 地上階数を確認。高さの区分コードをmに換算しない | 宗像市 |
+| [長野県茅野市](https://data.bodik.jp/dataset/202142_r3tohsikeikakukmz)・[KMZの全外形を照合](survey-transfer.md) | 茅野市 | 地上・地下階数を確認。表示高は地上階数×3m | 茅野市 |
 
 ### 集計の再現方法と限界
 
 1. [一次調査表](全国3D建物_公開データ調査.xlsx) は47都道府県を索引とし、「基礎調査」に185件の調査記録、「点群」に20都道府県の関連資料を収録した。県単位の資料や集計表も含むため、185件を公開自治体数として数えない。
-2. 「基礎調査」で「建物ポリゴン」に分類した香川県の15市町に、当初「建物資料」としていた島田市を加えた。島田市の確認は一次調査後のため、Excelは原本のまま残し、確認結果を[市町別CSV](building-polygon-inventory.csv) に反映した。高松市と島田市では[実データで高さを比較](../results/summary.csv) した。全16市町での属性の欠損率や収録範囲は未検証。
+2. 「基礎調査」で「建物ポリゴン」に分類した香川県の15市町に、当初「建物資料」としていた島田市を加えた。島田市の確認は一次調査後のため、Excelは原本のまま残し、確認結果を[市町別CSV](building-polygon-inventory.csv) に反映した。高松市と島田市では[実データで高さを比較](../results/summary.csv) した。[自治体別の追加確認](survey-followup.md)で宗像市と茅野市の2市を追加した。全18市町を通じた属性の欠損率や収録範囲は未検証。
 3. 「PLATEAU掲載名」シートの都道府県名と市町名の組で照合した。名称が一致しても同じ年度・範囲に建物の LOD1 があるとは限らない。一覧に見当たらない13市町も、未整備と断定せず個別に確認する。
 
 ## 4. 建物外形を使った追加検証
