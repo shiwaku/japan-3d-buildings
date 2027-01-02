@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TOKYO = ("東京都", "東京都23区")
 # Values describe the local experiments. A prefecture-wide lead is a separate field.
 PILOTS = {
+    "07202": ("未調査", "未調査", "archive-review.md"),
     "13101": ("23区LASの一部", "LAS地盤分類", "reproduce.md"),
     "13104": ("23区LASの一部", "LAS地盤分類", "reproduce.md"),
     "20214": ("原点群未調査", "未調査", "survey-transfer.md"),
@@ -193,7 +194,8 @@ def generate(folder, out):
     if len(local) != 170 or len(cloud) != 20:
         raise ValueError("Review the original workbook")
     reviewed = apply_followup(areas, local, ROOT / "docs/survey-followup.csv")
-    if len(polygons) != 18 or len(local) != 214 or reviewed != 58:
+    archives = apply_followup(areas, local, ROOT / "docs/archive-checks.csv")
+    if len(polygons) != 19 or len(local) != 214 or reviewed != 58 or archives != 47:
         raise ValueError("Reconcile the new inventory with its source tables")
     with (ROOT / "results/kagawa_candidates.csv").open(
         encoding="utf-8-sig", newline=""
