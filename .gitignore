@@ -37,6 +37,8 @@
 !/results/shimada_review_groups.csv
 !/results/shimada_review_boundary.csv
 !/results/districts_37207_review.csv
+!/results/districts_37207_sources.csv
+!/results/mesh_37207_sources.csv
 !/results/kagawa_candidates.csv
 !/results/tiles_*.csv
 !/results/higashikagawa.json
